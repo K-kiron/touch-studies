@@ -42,36 +42,101 @@ footer a,#fresh{text-decoration:underline;text-underline-offset:3px}#fresh{font:
 @media(max-width:360px){.mast{padding-inline:14px;gap:8px}.mast:after{inset-inline:14px}nav{gap:11px}.brand{font-size:26px}nav a{font-size:13px}main{width:calc(100% - 28px)}.source{font-size:32px}.switch{gap:11px}.modes{gap:12px}}
 @media(max-width:700px){.source{line-height:max(56px,1.52em)}.anchor{min-height:48px}.source .anchor:after{bottom:.015em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#b-preview{border-top:1px solid var(--line);margin:14px 0 5px;padding:10px 0 4px;max-width:66ch}
+#b-preview[hidden],#b-word-key[hidden]{display:none}
+#b-preview-copy{margin:4px 0 3px;font:400 clamp(18px,2vw,24px)/1.32 var(--t);overflow-wrap:anywhere}
+#b-preview-copy mark,#b-copy mark{display:inline;color:var(--accent);font-style:italic;background:transparent}
+#b-preview-changes,#b-word-key{margin:5px 0 0;color:var(--muted);font:13px/1.4 var(--s)}
+#b-plate .ff-add{color:var(--accent);text-decoration:underline solid currentColor 2px;text-underline-offset:.16em}
+#b-plate .ff-move{display:inline;text-decoration:underline dotted currentColor 2px;text-underline-offset:.16em}
+#b-plate .ff-source-add{color:var(--accent);text-decoration:underline solid currentColor 2px;text-underline-offset:.13em}
+#b-margin-add{font:14px/1.4 var(--s);color:var(--accent);margin:4px 0}
+
+
+#panel-h .h-task{font:400 clamp(17px,2vw,22px)/1.4 var(--t);margin:13px 0 11px}
+#panel-h .h-modes{display:inline-flex;align-items:center;border-block:1px solid var(--line);margin:0 0 5px}
+#panel-h .h-modes button{min-height:44px}
+#h-plate{padding:3px 0 12px}
+#h-plate .sentences{touch-action:auto}
+#h-plate .sentences:before{display:none}
+#h-plate .sentences li{display:block;padding:0;border-bottom:1px solid var(--line)}
+#h-plate .h-line{display:grid;grid-template-columns:25px minmax(0,1fr) 25px;align-items:baseline;gap:10px;width:100%;min-height:52px;padding:9px 2px;text-align:left;border:0;border-radius:0;background:none;color:var(--ink)}
+#h-plate .h-line:disabled{opacity:1}
+#h-plate .h-line:enabled:focus-visible{outline-offset:-2px}
+#h-plate .h-content{min-width:0}
+#h-plate .line-text,#h-plate .h-new{font:400 clamp(23px,2.3vw,31px)/1.25 var(--t);letter-spacing:-.025em}
+#h-plate .h-line .tick{justify-self:center;align-self:center;font:600 19px/1 var(--s)}
+#h-plate[data-method=manual] #h-seed{cursor:pointer;touch-action:manipulation}
+#h-plate[data-stage=preview] .chosen .line-text{color:var(--muted);text-decoration:line-through;background:none;box-shadow:none;font:15px/1.35 var(--s);letter-spacing:0}
+#h-plate .h-new{display:block;color:var(--accent);margin-top:2px}
+#h-plate .h-new[hidden]{display:none}
+#h-hint{margin:11px 0;color:var(--muted);font:15px/1.42 var(--s)}
+#h-plate .h-guide,#h-plate .h-bottom{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:14px/1.45 var(--s)}
+#h-plate .h-guide{justify-content:space-between;background:var(--wash);padding:7px 11px;margin:11px 0}
+#h-guide[hidden]{display:none}
+#h-next{flex:1 1 185px}
+#h-stepper{display:flex;gap:4px}
+#h-stepper button{width:44px;min-height:44px;padding:0;border:1px solid var(--line);border-radius:4px;font-size:21px;background:var(--paper)}
+#h-plate .h-bottom{margin-top:14px;gap:10px}
+#h-count{margin-right:auto;color:var(--muted)}
+#h-plate .h-primary,#h-plate .h-secondary{min-height:44px;border-radius:3px;padding:8px 12px}
+#h-plate .h-primary{color:white;background:var(--accent)}
+#h-plate .h-secondary{border:1px solid var(--line)}
+@media(max-width:480px){#h-plate .h-line{grid-template-columns:18px minmax(0,1fr) 18px;gap:6px}#h-plate .line-text,#h-plate .h-new{font-size:23px}#h-hint{font-size:14px}#h-plate .h-bottom{gap:6px}}
+
+
+.lift-task{margin:6px 0 15px;font-size:16px;line-height:1.45}
+#i-plate .draft p,#i-detail{font:400 clamp(24px,2.15vw,34px)/1.35 var(--t);letter-spacing:-.025em}
+#i-plate .draft p{margin:7px 0 20px;max-width:48ch}
+#i-inserted{background:var(--wash);color:var(--accent)}
+#i-preview{border-left:2px solid var(--accent);padding:1px 0 1px 15px}
+#i-title{font:600 14px/1.3 var(--s);margin:10px 0 3px;color:var(--accent)}
+#i-detail{padding:0;margin:2px 0 5px;max-width:48ch}
+#i-plate[data-stage=idle] #i-detail{font:italic 21px/1.4 var(--t);color:var(--muted)}
+#i-plate[data-stage=idle] .plan-controls,#i-plate[data-stage=used] .plan-controls{display:none}
+#i-plate .actions{margin-top:14px}
+@media(max-width:700px){#i-plate .draft p,#i-detail{font-size:24px}.lift-task{font-size:15px}.plan-controls{margin-block:12px}.suggest .measure{justify-content:space-between}}
+
 </style></head>
 <body><header class="mast"><a class="brand" href="#hold">Touch editing</a><nav aria-label="Interactions"><a id="nav-b" href="#hold">Shorten</a><a id="nav-h" href="#select">Select</a><a id="nav-i" href="#lift">Preview</a></nav></header>
 <main>
 <section id="panel-b" aria-labelledby="title-b">
 <div class="dochead"><h1 id="title-b">Weekend availability</h1><button class="reset" id="b-reset">Reset</button></div>
 <div class="editor" id="b-plate"><svg class="gesture" id="gesture-trace" aria-hidden="true" hidden><line/><circle class="start" r="5"/><circle class="finger" r="13"/></svg><div class="passage" id="b-pad"><p class="source"><span data-words>I can meet on</span> <button class="anchor" data-anchor="Friday after 2 PM">Friday after 2 PM</button>. <button class="anchor" data-anchor="Saturday morning">Saturday morning</button> <span data-words>also works.</span></p></div>
-<div class="instruct"><i class="direction" aria-hidden="true">←</i><p class="hint" id="b-hint"></p></div>
-<div class="rewrite"><div class="measure"><span class="cap" id="b-output-label">Rewrite</span><span id="b-count"></span></div><p class="copy" id="b-copy"></p></div>
+<p id="b-margin-add" hidden></p><div class="instruct"><i class="direction" aria-hidden="true">←</i><p class="hint" id="b-hint"></p></div>
+<div class="rewrite"><div class="measure"><span class="cap" id="b-output-label">Rewrite</span><span id="b-count"></span></div><p class="copy" id="b-copy"></p><p id="b-word-key" hidden></p></div>
 <div class="slider" id="b-slider-wrap" hidden><label for="b-slider">Shorten</label><input type="range" id="b-slider" min="0" max="3" step="1" value="0"><span class="sr" id="b-level"></span></div>
+<div id="b-preview" hidden aria-labelledby="b-preview-heading"><div class="cap" id="b-preview-heading"></div><p id="b-preview-copy"></p><p id="b-preview-changes"></p></div>
 <p class="sr" role="status" id="b-status"></p></div>
 <div class="modes"><span>Gesture</span><div class="switch" role="group" aria-label="Protection gesture"><button id="b-hold" aria-pressed="true">Hold a detail</button><button id="b-lock" aria-pressed="false">Tap to lock</button></div></div>
 <details id="paper-example"><summary>Try the paper’s pinch to delete</summary><div class="drawer"><p>Pinch this passage inward to mark its last words for deletion. The slider does the same thing.</p><p class="paper-pad" id="paper-pad" aria-label="End-anchored deletion preview"></p><div class="slider"><label for="paper-range">Remove words</label><input type="range" min="0" value="0" step="1" id="paper-range"><span id="paper-count"></span></div><div class="actions"><button id="paper-apply">Remove marked words</button><button id="paper-restore">Restore</button></div><p id="paper-status" role="status"></p></div></details>
 <details><summary>Touch, trackpad &amp; keyboard</summary><p id="b-help"></p></details></section>
 <section id="panel-h" aria-labelledby="title-h" hidden>
 <div class="dochead"><h1 id="title-h">Which findings are ours?</h1><button class="reset" id="h-reset">Reset</button></div>
-<div class="editor" id="h-plate"><ol class="sentences" aria-label="Study findings">
-<li tabindex="0" id="h-seed" aria-label="Our participants finished their edits sooner. Drag this sentence or use the arrow keys to change the selection."><span class="number">01</span><span class="line-text">Our participants finished their edits sooner.</span><span class="tick" aria-hidden="true"></span></li>
-<li><span class="number">02</span><span class="line-text">Earlier studies also found faster edits.</span><span class="tick" aria-hidden="true"></span></li>
-<li><span class="number">03</span><span class="line-text">In our study, revisions took less time.</span><span class="tick" aria-hidden="true"></span></li></ol>
-<div class="instruct"><i class="direction" aria-hidden="true">↔</i><p class="hint" id="h-hint"></p></div>
-<div class="readout"><span class="cap">Selected</span><span id="h-count"></span><div id="h-stepper" class="actions" hidden><button id="h-minus" aria-label="Narrow selection">− Narrow</button><button id="h-plus" aria-label="Widen selection">+ Widen</button></div></div><p class="sr" role="status" id="h-status"></p></div>
-<div class="modes"><span>Gesture</span><div class="switch" role="group" aria-label="Selection gesture"><button id="h-drag" aria-pressed="true">Drag to select</button><button id="h-step" aria-pressed="false">Step controls</button></div></div>
-<details><summary>Touch, trackpad &amp; keyboard</summary><p>Start on the first sentence and drag right or left. With a keyboard, focus that sentence and use the arrow keys.</p></details></section>
+<p class="h-task">Soften only the claims about editing speed from <strong>our study</strong>.</p>
+<div class="h-modes switch" role="group" aria-label="Selection method"><button id="h-drag" aria-pressed="true">Suggested matches</button><button id="h-step" aria-pressed="false">Select manually</button></div>
+<div class="editor" id="h-plate">
+<p class="hint" id="h-hint"></p>
+<ol class="sentences" aria-label="Study findings">
+<li><button class="h-line" id="h-seed" type="button"><span class="number">01</span><span class="h-content"><span class="line-text"></span><span class="h-new" hidden></span></span><span class="tick" aria-hidden="true"></span></button></li>
+<li><button class="h-line" id="h-row-2" type="button"><span class="number">02</span><span class="h-content"><span class="line-text"></span><span class="h-new" hidden></span></span><span class="tick" aria-hidden="true"></span></button></li>
+<li><button class="h-line" id="h-row-3" type="button"><span class="number">03</span><span class="h-content"><span class="line-text"></span><span class="h-new" hidden></span></span><span class="tick" aria-hidden="true"></span></button></li>
+</ol>
+<div class="h-guide" id="h-guide"><span id="h-next"></span><div id="h-stepper"><button id="h-minus" aria-label="Narrow suggested matches">−</button><button id="h-plus" aria-label="Widen suggested matches">+</button></div></div>
+<div class="h-bottom"><span id="h-count"></span><button class="h-primary" id="h-preview">Preview edits</button><button class="h-primary" id="h-apply" hidden>Apply changes</button><button class="h-secondary" id="h-back" hidden>Back to selection</button><button class="h-secondary" id="h-undo" hidden>Undo changes</button></div>
+<p class="sr" role="status" aria-live="polite" id="h-status"></p></div>
+<details><summary>How the suggestions work</summary><p>Dragging asks for a wider set of matches. This example uses a fixed order. Sentence 03 repeats the finding and who reported it. Sentence 02 shares the topic but attributes its finding to other researchers. You decide which sentences to change. Both methods use the same prepared rewrites.</p><p>In a separate Luna check, “all findings about faster editing” returned 01, 02 and 03. “Findings from our own study” returned 01 and 03. Each prompt was tried once on this passage.</p></details></section>
 <section id="panel-i" aria-labelledby="title-i" hidden>
-<div class="dochead"><h1 id="title-i">Writing on a phone</h1><button class="reset" id="i-reset">Reset</button></div>
-<div class="editor" id="i-plate"><div class="plan"><div class="measure"><span class="cap" id="i-label"></span><span id="i-index"></span></div><h2 id="i-title"></h2><p id="i-detail"></p></div>
-<div class="instruct"><i class="direction" aria-hidden="true">↓</i><p class="hint" id="i-hint"></p></div>
-<div class="plan-controls"><div class="timeline" id="i-track" aria-hidden="true"><i></i><i></i><i></i><span id="i-marker"></span><b></b></div><span id="i-pin"></span></div><div class="actions"><button id="i-run">Hold to explore</button><button id="i-use" disabled>Use this plan</button></div><p class="status" role="status" id="i-status"></p></div>
-<div class="modes"><span>On release</span><div class="switch" role="group" aria-label="Behavior after lifting"><button id="i-keep" aria-pressed="true">Keep moving</button><button id="i-freeze" aria-pressed="false">Freeze on lift</button></div></div>
-<details><summary>Touch, trackpad &amp; keyboard</summary><p>Press and hold “Hold to explore”, then release. With a keyboard, focus the same control and hold Space.</p></details></section>
+<div class="dochead"><h1 id="title-i">Finish the paragraph</h1><button class="reset" id="i-reset">Reset</button></div>
+<p class="lift-task">Add one sentence about staying in the document.</p>
+<div class="editor" id="i-plate"><div class="draft"><div class="cap">Your draft</div><p id="i-draft">A writer can revise a paragraph by touching the words on the screen.<span id="i-inserted"></span></p></div>
+<div class="suggest" id="i-preview"><div class="measure"><span class="cap" id="i-label">Suggested next sentence</span><span id="i-index"></span></div><h2 id="i-title" hidden></h2><p id="i-detail"></p></div>
+<div class="plan-controls"><div class="timeline" id="i-track" aria-hidden="true"><i></i><i></i><i></i><span id="i-marker"></span><b></b></div><span id="i-pin"></span></div>
+<div class="actions"><button id="i-run">Hold for suggestions</button><button id="i-use" disabled>Insert sentence</button><button id="i-back" hidden>Previous idea</button></div>
+<p class="status" role="status" id="i-status"></p></div>
+<div class="modes"><span>On release</span><div class="switch" role="group" aria-label="Behavior after lifting"><button id="i-freeze" aria-pressed="true">Freeze on lift</button><button id="i-keep" aria-pressed="false">Keep updating</button></div></div>
+<details><summary>How to compare the gestures</summary><p>Hold until “Fewer app switches” appears. Lift and reread the draft before inserting the sentence. Try the other release setting with the same three suggestions. On a trackpad, press and hold. On a keyboard, hold Space.</p></details></section>
 <footer><span>Fixed text samples · Luna <button id="fresh" hidden>Regenerate</button><span role="status" id="feedback"></span></span><a href="https://arxiv.org/abs/2502.07629" target="_blank" rel="noopener">TouchLLM paper ↗</a></footer></main>
 <script>"use strict";let sample={"model": "gpt-6-luna", "b": {"friday": ["I can meet Friday after 2 PM or Saturday morning.", "I can meet Friday after 2 PM.", "Friday after 2 PM works."], "saturday": ["I can meet Friday after 2 PM or Saturday morning.", "Saturday morning works for me.", "Saturday morning works."]}, "i": ["A length-setting gesture specifies the change, so the writer types less.", "The writer edits in place, avoiding app switches.", "Proposed changes appear before acceptance, making review easier."]};
 
@@ -90,17 +155,174 @@ function writeWords(out,str){
  }
 }
 
-const source=el("b-pad");
-for(const part of source.querySelectorAll("[data-words]")){
- const phrase=part.textContent;part.replaceChildren();writeWords(part,phrase);
-}
-function paintOmissions(line){
- const words=line.toLowerCase().match(/[a-z0-9]+/g)||[];
- for(const fragment of source.querySelectorAll("[data-words] span,[data-anchor]")){
-  const phrase=fragment.textContent.toLowerCase().match(/[a-z0-9]+/g)||[];
-  fragment.dataset.dropped=String(!phrase.every(w=>words.includes(w)));
+
+// Keep the original buttons and their touch targets in place throughout the gesture.
+const ffWords = text => Array.from(
+ text.matchAll(/[\p{L}\p{M}\p{N}]+(?:['’][\p{L}\p{M}\p{N}]+)*/gu),
+ t => ({text:t[0],key:t[0].toLowerCase(),start:t.index,end:t.index+t[0].length})
+);
+const source = el("b-pad");
+const sourceText = original;
+const sourceWords = ffWords(sourceText);
+const sourceWordNodes = [];
+const walker = document.createTreeWalker(source.querySelector(".source"),NodeFilter.SHOW_TEXT);
+const sourceNodes = [];
+while (walker.nextNode()) sourceNodes.push(walker.currentNode);
+for (const node of sourceNodes) {
+ const text = node.nodeValue, words = ffWords(text);
+ if (!words.length) continue;
+ const pieces = document.createDocumentFragment();
+ let end = 0;
+ for (const word of words) {
+  pieces.append(text.slice(end,word.start));
+  const span = document.createElement("span");
+  span.textContent = word.text; pieces.append(span); sourceWordNodes.push(span);
+  end = word.end;
  }
+ pieces.append(text.slice(end)); node.replaceWith(pieces);
 }
+
+// A longest common subsequence respects order and occurrence count. Pair only
+// the remaining identical occurrences as moves. Each occurrence is used once.
+function alignWords(before,after) {
+ const lengths = Array.from({length:before.length+1},()=>new Uint32Array(after.length+1));
+ for (let i=before.length-1;i>=0;i--) for (let j=after.length-1;j>=0;j--) {
+  lengths[i][j] = before[i].key === after[j].key ? lengths[i+1][j+1]+1
+    : Math.max(lengths[i+1][j],lengths[i][j+1]);
+ }
+ const left = before.map(()=>"drop"),right = after.map(()=>"add");
+ let i=0,j=0;
+ while (i<before.length && j<after.length) {
+  if (before[i].key === after[j].key) { left[i++]="same";right[j++]="same" }
+  else if (lengths[i+1][j] >= lengths[i][j+1]) i++;
+  else j++;
+ }
+ const unused = new Map();
+ before.forEach((w,k)=>{
+  if(left[k]!=="drop")return;
+  if(!unused.has(w.key))unused.set(w.key,[]);
+  unused.get(w.key).push(k);
+ });
+ after.forEach((w,k)=>{
+  const matches=unused.get(w.key);
+  if(right[k]!=="add"||!matches?.length)return;
+  left[matches.shift()]="move";right[k]="move";
+ });
+ return {left,right};
+}
+
+function paintSourceWords(states) {
+ sourceWordNodes.forEach((node,index)=>{
+  const state=states[index];
+  node.dataset.dropped=String(state==="drop"); node.classList.toggle("ff-move",state==="move");
+ });
+}
+
+// Write the exact candidate, including its punctuation and spaces. Extend marks
+// across adjacent words only if both their role and their source anchor agree.
+function paintCandidate(out,text,words,states,anchor) {
+ const start=anchor ? text.toLowerCase().indexOf(anchor.toLowerCase()) : -1;
+ const end=start<0 ? -1 : start+anchor.length;
+ const fragment=document.createDocumentFragment();
+ let previous=0,index=0,holder=fragment,anchored=false;
+ while(index<words.length){
+  const first=words[index],state=states[index];
+  const inside=start>=0 && first.start>=start && first.end<=end;
+  if(inside!==anchored) {
+   fragment.append(text.slice(previous,first.start));previous=first.start;
+   holder=fragment;
+   if(inside){holder=document.createElement("mark");fragment.append(holder)}
+   anchored=inside;
+  }
+  holder.append(text.slice(previous,first.start));
+  let last=index;
+  while(last+1<words.length) {
+   const next=words[last+1];
+   if(states[last+1]!==state || (start>=0 && next.start>=start && next.end<=end)!==inside
+      || !/^\s*$/.test(text.slice(words[last].end,next.start)))break;
+   last++;
+  }
+  const part=text.slice(first.start,words[last].end);
+  if(state==="add"||state==="move"){
+   const token=document.createElement(state==="add"?"ins":"span");
+   token.className=state==="add"?"ff-add":"ff-move";token.textContent=part;holder.append(token);
+  }else holder.append(part);
+  index=last+1;previous=words[last].end;
+ }
+ fragment.append(text.slice(previous));out.replaceChildren(fragment);
+}
+
+function phrases(text,words,includes) {
+ const parts=[];
+ for(let i=0;i<words.length;i++){
+  if(!includes(i))continue;
+  let j=i;
+  while(j+1<words.length && includes(j+1) && /^\s*$/.test(text.slice(words[j].end,words[j+1].start)))j++;
+  parts.push("“"+text.slice(words[i].start,words[j].end)+"”");i=j;
+ }
+ return parts.join(", ");
+}
+
+let ffDirection=1,ffLastAmount=0,ffRenderKey="";
+const endInsertion=document.createElement("ins");
+endInsertion.className="ff-source-add";
+function paintSourceAdditions(text,words,states){
+ endInsertion.remove();
+ const lastSource=sourceWords[sourceWords.length-1];
+ let tail=words.length;
+ while(tail>0&&states[tail-1]==="add")tail--;
+ // New words following the original final word can be placed before its punctuation
+ // without moving either touch target. Other insertions share the note's margin.
+ const atEnd=tail>0&&tail<words.length&&states[tail-1]==="same"&&words[tail-1].key===lastSource.key;
+ if(atEnd){
+  endInsertion.textContent=" "+text.slice(words[tail].start,words[words.length-1].end);
+  sourceWordNodes[sourceWordNodes.length-1].after(endInsertion);
+ }
+ const other=phrases(text,words,n=>states[n]==="add"&&(!atEnd||n<tail));
+ const margin=el("b-margin-add");margin.hidden=!other;
+ if(other)margin.textContent="Added to this version: "+other;
+}
+function ffMotion(value) {
+ const bounded=clamp(value,0,3),distance=bounded-ffLastAmount;
+ if(Math.abs(distance)<.09)return;
+ ffLastAmount=bounded;
+ ffIntent(distance);
+}
+function ffIntent(distance) {
+ const direction=Math.sign(distance);
+ if(direction && direction!==ffDirection){ffDirection=direction;bPaint()}
+}
+function showWordChanges(candidate,stages) {
+ const preview=el("b-preview"),level=b.level;
+ const direction=level===0?1:level===3?-1:ffDirection;
+ const target=level+direction,next=stages[target];
+ const key=JSON.stringify([b.anchor,level,target,candidate,next]);
+ if(key===ffRenderKey)return;
+ ffRenderKey=key;
+ const words=ffWords(candidate),current=alignWords(sourceWords,words);
+ paintSourceWords(current.left);
+ paintSourceAdditions(candidate,words,current.right);
+ paintCandidate(el("b-copy"),candidate,words,current.right,b.anchor);
+ const currentNote=[];
+ if(current.right.includes("add"))currentNote.push("Underlining shows words added to the original.");
+ if(current.right.includes("move"))currentNote.push("Dotted words changed position.");
+ note("b-word-key",currentNote.join(" "));el("b-word-key").hidden=!currentNote.length;
+ preview.hidden=!b.anchor;
+ if(!b.anchor)return;
+ const nextWords=ffWords(next),nextSource=alignWords(sourceWords,nextWords),step=alignWords(words,nextWords);
+ note("b-preview-heading",direction>0?"Next shorter version":"Next longer version");
+ paintCandidate(el("b-preview-copy"),next,nextWords,nextSource.right,b.anchor);
+ const changes=[];
+ for(const [action,these,content,pick] of [
+  ["Drop",words,candidate,i=>step.left[i]==="drop"],
+  ["Add",nextWords,next,i=>step.right[i]==="add"&&nextSource.right[i]==="add"],
+  ["Bring back",nextWords,next,i=>step.right[i]==="add"&&nextSource.right[i]!=="add"],
+  ["Move",nextWords,next,i=>step.right[i]==="move"]]){
+  const list=phrases(content,these,pick);if(list)changes.push(action+" "+list);
+ }
+ note("b-preview-changes",changes.join(" · ") || (candidate===next?"Same wording at this step.":"Only punctuation, spacing or capitalization changes."));
+}
+
 function traceContacts(){
  const trace=el("gesture-trace"),points=Array.from(b.contacts.values());
  trace.hidden=!points.length;
@@ -162,39 +384,29 @@ function bPaint() {
  note("b-status",b.anchor?phase+" · "+b.anchor+" · "+levels[b.level]:"");
 
  const key=b.anchor==="Saturday morning"?"saturday":"friday";
- const candidate=b.level?sample.b[key][b.level-1]:original;
- const out=el("b-copy");
- const count=candidate.split(/\s+/).length;
+ const stages=[original,...sample.b[key]];
+ const candidate=stages[b.level];
+ const count=candidate.trim().split(/\s+/).length;
  note("b-count",b.anchor?original.split(" ").length+" → "+count+" words":"");
  note("b-output-label","Shortened message");
  el("b-pad").dataset.held=String(b.holding);
  el("b-plate").dataset.chosen=String(Boolean(b.anchor));
  el("b-plate").dataset.compressed=String(b.level>0);
- if(out.dataset.phrase===b.anchor && out.dataset.line===candidate)return;
- paintOmissions(candidate);
- const animate=out.dataset.phrase===b.anchor&&out.dataset.line&&b.anchor&&!reduceMotion.matches&&out.animate;
- out.dataset.phrase=b.anchor; out.dataset.line=candidate;
- out.replaceChildren();
- const ix=b.anchor?candidate.toLowerCase().indexOf(b.anchor.toLowerCase()):-1;
- if(ix<0)out.textContent=candidate;
- else {
-   const mark=document.createElement("mark"); mark.textContent=candidate.slice(ix,ix+b.anchor.length);
-   writeWords(out,candidate.slice(0,ix));out.append(mark);writeWords(out,candidate.slice(ix+b.anchor.length));
-   if(animate && b.level)out.animate([{opacity:.6,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:140,easing:"ease-out"});
- }
+ showWordChanges(candidate,stages);
 
 }
 function bStop() {
  b.contacts.clear(); traceContacts(); b.holding=false; b.key=false; b.first=null; b.startSpan=null;
 }
 function bReset(mode=b.mode) {
+ ffDirection=1;ffLastAmount=0;
  bStop(); b.mode=mode; b.level=0; b.anchor=""; bPaint(); paperReset();
 }
 function bChoose(phrase) {
  if(phrase!==b.anchor) b.level=0;
  b.anchor=phrase;
 }
-function bLevel(n) { if(b.anchor) { b.level=clamp(Math.round(n),0,3); bPaint() } }
+function bLevel(n) { if(b.anchor) { const next=clamp(Math.round(n),0,3); if(next!==b.level)ffDirection=Math.sign(next-b.level); b.level=next; bPaint() } }
 // This editor accepts a sustained anchor + pinch and a one-finger horizontal drag.
 // Native touch listeners take ownership only after a valid contact begins.
 const meetingEditor = el("b-plate");
@@ -221,7 +433,7 @@ function beginContact(id, target, x, y, touch) {
   if (b.mode === "hold" && !anchor) return false;
   if (anchor) bChoose(anchor.dataset.anchor);
   if (!b.anchor) return false;
-  originalGestureLevel = b.level;
+  originalGestureLevel = b.level; ffLastAmount=b.level;
   lastTouchMethod = "";
   b.first = id;
   b.startX = x;
@@ -231,7 +443,7 @@ function beginContact(id, target, x, y, touch) {
  b.contacts.set(id, {x, y, originY:y, touch});
  if (b.contacts.size === 2) {
   b.startLevel = b.level;
-  b.startSpan = distanceBetweenContacts();
+  b.startSpan = distanceBetweenContacts(); ffLastAmount=b.level;
   lastTouchMethod = "anchored-pinch";
  }
  bPaint(); showTouchMethod(); traceContacts();
@@ -256,6 +468,7 @@ function moveContacts(points) {
    next = b.startLevel + delta / 27;
   }
  }
+ ffMotion(next);
  if (clamp(Math.round(next),0,3) !== b.level) bLevel(next);
  showTouchMethod(); traceContacts();
  return true;
@@ -270,7 +483,7 @@ function finishContact(id, cancelled) {
  } else {
   // Rebase when the other finger remains, so lifting itself cannot change the result.
   const [remaining, point] = b.contacts.entries().next().value;
-  b.first = remaining; b.startSpan = null; b.startX = point.x; b.startLevel = b.level;
+  b.first = remaining; b.startSpan = null; b.startX = point.x; b.startLevel = b.level; ffLastAmount=b.level;
  }
  bPaint(); showTouchMethod(); traceContacts();
  return true;
@@ -365,7 +578,7 @@ for (const type of ["gesturestart","gesturechange","gestureend","contextmenu"]) 
 // Install these after the other two studies and the reference control have initialized.
 if (!window.PointerEvent) queueMicrotask(()=>{
  bindContactTouches(seed,(id,_target,x)=>{
-  if (h.mode!=="drag" || h.pointer!==null) return false;
+  if (h.mode!=="drag" || h.stage!=="select" || h.pointer!==null) return false;
   h.pointer=id; h.start=h.level; h.x=x; h.during=true; hPaint(); return true;
  },points=>{
   const p=points.find(p=>p.id===h.pointer); if(!p)return false;
@@ -476,98 +689,216 @@ function trackpadPinch(surface,available,read,write,max,steps){
  },{passive:false});
  window.addEventListener("blur",clear);window.addEventListener("hashchange",clear);
 }
+
+// Observe trackpad reversals before its continuous scale rounds to another step.
+// The existing pinch handler still owns the actual change and browser defaults.
+let ffLastScale=1;
+pad.addEventListener("gesturestart",()=>{ffLastScale=1},{passive:true});
+pad.addEventListener("gesturechange",event=>{
+ if(b.mode!=="lock" || !b.anchor || b.contacts.size || !(event.scale>0))return;
+ const delta=ffLastScale-event.scale;
+ if(Math.abs(delta)>.008){ffLastScale=event.scale;ffIntent(delta)}
+},{passive:true});
+pad.addEventListener("wheel",event=>{
+ if(b.mode==="lock" && b.anchor && !b.contacts.size && event.ctrlKey)ffIntent(event.deltaY);
+},{passive:true});
+
 trackpadPinch(pad,()=>b.mode==="lock"&&Boolean(b.anchor)&&!b.contacts.size,()=>b.level,bLevel,()=>3,5);
 trackpadPinch(paperPad,()=>el("paper-example").open&&Boolean(paper.tokens.length)&&!paper.contacts.size,()=>paper.count,
  n=>{paper.count=n;paperPaint()},()=>paper.tokens.length,9);
 
-const h={mode:"drag",level:0,pointer:null,x:0,start:0,during:false};
+
+const h={mode:"drag",level:0,pointer:null,x:0,start:0,during:false,stage:"select",
+         manual:new Set([1]),excluded:new Set()};
 const seed=el("h-seed");
-function hPaint() {
- const drag=h.mode==="drag";
- pressed("h-drag",drag); pressed("h-step",!drag);
- note("h-hint",drag?"Hold the first sentence. Drag right to add matches, then drag back to remove the one about earlier studies.":"Widen the selection one match at a time. Narrow to undo the last step.");
- seed.tabIndex=drag?0:-1; el("h-stepper").hidden=drag;
- const included=[[1],[1,3],[1,2,3]][h.level];
- [...document.querySelectorAll(".sentences li")].forEach((li,i)=>{
-  const yes=included.includes(i+1); li.classList.toggle("chosen",yes); li.querySelector(".tick").textContent=yes?"✓":"";
- });
- el("h-minus").disabled=h.level===0; el("h-plus").disabled=h.level===2;
- el("h-plate").dataset.level=String(h.level);
- note("h-count",included.length+" of 3 sentences");
- note("h-status",(h.during?"Selecting":"Reviewing")+" · "+(included.length===1?"Sentence ":"Sentences ")+included.map(n=>String(n).padStart(2,"0")).join(" + "));
-}
-function hReset(mode=h.mode) { h.mode=mode; h.pointer=null; h.level=0; h.during=false; hPaint() }
-function hLevel(n) { h.level=clamp(Math.round(n),0,2); hPaint() }
-seed.addEventListener("pointerdown",e=>{
- if(h.mode!=="drag"||e.button!==0||h.pointer!==null) return;
- h.pointer=e.pointerId; h.x=e.clientX; h.start=h.level; h.during=true; seed.setPointerCapture(e.pointerId); hPaint();
-});
-seed.addEventListener("pointermove",e=>{
- if(h.pointer===e.pointerId) hLevel(h.start+(e.clientX-h.x)/38);
-});
-function hEnd(e) {
- if(h.pointer!==e.pointerId) return;
- if(e.type==="pointercancel") h.level=h.start;
- h.during=false; h.pointer=null; hPaint();
-}
-for(const ev of ["pointerup","pointercancel","lostpointercapture"]) seed.addEventListener(ev,hEnd);
-seed.addEventListener("keydown",e=>{
- if(h.mode!=="drag"||!["ArrowRight","ArrowLeft"].includes(e.key)) return;
- e.preventDefault(); h.during=true; hLevel(h.level+(e.key==="ArrowRight"?1:-1));
-});
-function hKeyEnd() { if(h.during&&h.pointer===null) { h.during=false; hPaint() } }
-seed.addEventListener("keyup",hKeyEnd); seed.addEventListener("blur",hKeyEnd);
-el("h-drag").onclick=()=>hReset("drag"); el("h-step").onclick=()=>hReset("step");
-el("h-minus").onclick=()=>hLevel(h.level-1); el("h-plus").onclick=()=>hLevel(h.level+1);
-el("h-reset").onclick=()=>hReset();
-const plans=[
- ["Less typing","Describe how a gesture replaces a typed instruction."],
- ["Fewer app switches","Describe how the writer can stay in the document."],
- ["Easier review","Describe what the writer can inspect before accepting."]
+const hRows=[seed,el("h-row-2"),el("h-row-3")];
+const hOriginal=[
+ "Our participants finished their edits sooner.",
+ "Earlier studies also found faster edits.",
+ "In our study, revisions took less time."
 ];
-const i={mode:"keep",stage:"idle",index:0,timer:null,contact:null};
-function iClear() { clearInterval(i.timer); i.timer=null }
-function iPaint() {
- const frozen=i.mode==="freeze";
- pressed("i-keep",!frozen); pressed("i-freeze",frozen);
- note("i-hint",frozen?"Hold to cycle through three plans. Lift to freeze one and read it.":"Hold to cycle through three plans. Lift and watch what happens while you read.");
- const idle=i.stage==="idle",used=i.stage==="used";
- el("i-plate").dataset.stage=i.stage;
- el("i-track").style.setProperty("--index",i.index);
- el("i-run").setAttribute("aria-pressed",String(i.stage==="held"));
- note("i-label",used?"Selected plan":"Draft direction");
- note("i-index",String(i.index+1)+" / 3");
- note("i-title",plans[i.index][0]);
- note("i-detail",sample.i[i.index]);
- note("i-run",i.stage==="paused"?"Hold to resume":used?"Explore again":"Hold to explore");
- el("i-use").disabled=idle||used||i.stage==="held";
- note("i-status",({idle:"Waiting for your touch.",held:"Exploring · lift to read.",moving:"Lifted · the plan is still changing.",paused:"Lifted · the plan is paused.",used:"This angle has been selected."})[i.stage]);
+const hSoftened=[
+ "Our participants appeared to finish their edits sooner.",
+ "Earlier studies suggested that edits might be faster.",
+ "In our study, revisions may have taken less time."
+];
+const hRank=[1,3,2];
+function hScope(){return h.mode==="manual"?[...h.manual].sort((a,b)=>a-b):hRank.slice(0,h.level+1).filter(n=>!h.excluded.has(n)).sort((a,b)=>a-b)}
+function hPaint(){
+ const suggested=h.mode==="drag", selecting=h.stage==="select", preview=h.stage==="preview";
+ const scope=hScope(),available=hRank.slice(0,h.level+1),plate=el("h-plate");
+ plate.dataset.level=String(h.level);plate.dataset.stage=h.stage;plate.dataset.method=h.mode;
+ pressed("h-drag",suggested);pressed("h-step",!suggested);
+ el("h-drag").disabled=el("h-step").disabled=!selecting;
+ note("h-hint",selecting?(suggested?"Drag sentence 01 right to widen the selection, or use +. Tap a suggested sentence to exclude or restore it.":"Tap any sentence to select or deselect it. Sentence 01 is selected to start.") :
+  preview?"Check the proposed wording for each selected sentence.":"The selected sentences have been edited.");
+ for(let index=0;index<hRows.length;index++){
+  const n=index+1,row=hRows[index],selected=scope.includes(n),seedRow=suggested&&n===1;
+  const canToggle=selecting&&(!suggested||available.includes(n));
+  row.disabled=!canToggle;
+  row.parentElement.classList.toggle("chosen",selected);
+  row.setAttribute("aria-pressed",String(selected));
+  const visibleText=h.stage==="applied"&&selected?hSoftened[index]:hOriginal[index];
+  row.querySelector(".line-text").textContent=visibleText;
+  const replacement=row.querySelector(".h-new");
+  replacement.hidden=!(preview&&selected);replacement.textContent=replacement.hidden?"":hSoftened[index];
+  row.querySelector(".tick").textContent=!selecting?(selected?"✓":""):seedRow?"↔":!suggested?(selected?"✓":"○"):!canToggle?"":selected?"−":"+";
+  const action=seedRow?"Seed sentence. Drag or use the arrow keys.":(!suggested?(selected?"Deselect.":"Select."):(selected?"Exclude match.":"Restore match."));
+  row.setAttribute("aria-label","Sentence "+n+". "+visibleText+(preview&&selected?" Proposed: "+hSoftened[index]:"")+(canToggle?" "+action:""));
+ }
+ el("h-guide").hidden=!suggested||!selecting;
+ let next="";
+ if(h.level===0)next="Next · 03 also describes our participants’ editing time.";
+ if(h.level===1)next="Next · 02 also mentions faster edits, but reports earlier studies.";
+ if(h.level===2)next="All fixed matches shown. Sentence 02 reports earlier studies.";
+ note("h-next",next);
+ el("h-minus").disabled=h.level===0;el("h-plus").disabled=h.level===2;
+ note("h-count",scope.length+" of 3 sentences");
+ el("h-preview").hidden=!selecting;el("h-preview").disabled=scope.length===0;
+ el("h-apply").hidden=!preview;el("h-back").hidden=!preview;el("h-undo").hidden=h.stage!=="applied";
+ const verb=selecting?(h.during?"Selecting":"Selected"):preview?"Preview":"Applied";
+ note("h-status",verb+" · "+(scope.length?"Sentences "+scope.map(n=>String(n).padStart(2,"0")).join(" + "):"No sentences"));
 }
-function iReset(mode=i.mode) { iClear(); i.mode=mode; i.stage="idle"; i.index=0; i.contact=null; iPaint() }
-function iHold(id) {
- if(i.contact!==null) return;
- if(i.stage==="idle"||i.stage==="used") i.index=0;
- i.contact=id; i.stage="held";
- if(i.timer===null) i.timer=setInterval(()=>{i.index=(i.index+1)%plans.length; iPaint()},1250);
+function hReset(mode=h.mode){
+ h.mode=mode;h.level=0;h.pointer=null;h.during=false;h.stage="select";
+ h.manual=new Set([1]);h.excluded.clear();hPaint();
+}
+function hLevel(n){if(h.stage==="select"&&h.mode==="drag"){h.level=clamp(Math.round(n),0,2);hPaint()}}
+seed.addEventListener("pointerdown",e=>{
+ if(h.mode!=="drag"||h.stage!=="select"||e.button!==0||h.pointer!==null)return;
+ h.pointer=e.pointerId;h.x=e.clientX;h.start=h.level;h.during=true;seed.setPointerCapture(e.pointerId);hPaint();
+});
+seed.addEventListener("pointermove",e=>{if(h.pointer===e.pointerId)hLevel(h.start+(e.clientX-h.x)/38)});
+function hEnd(e){
+ if(h.pointer!==e.pointerId)return;
+ if(e.type==="pointercancel")h.level=h.start;
+ h.during=false;h.pointer=null;hPaint();
+}
+for(const ev of ["pointerup","pointercancel","lostpointercapture"])seed.addEventListener(ev,hEnd);
+seed.addEventListener("keydown",e=>{
+ if(h.mode!=="drag"||h.stage!=="select"||!["ArrowRight","ArrowLeft"].includes(e.key))return;
+ e.preventDefault();h.during=true;hLevel(h.level+(e.key==="ArrowRight"?1:-1));
+});
+function hKeyEnd(){if(h.during&&h.pointer===null){h.during=false;hPaint()}}
+seed.addEventListener("keyup",hKeyEnd);seed.addEventListener("blur",hKeyEnd);
+hRows.forEach((row,index)=>row.addEventListener("click",()=>{
+ if(h.stage!=="select")return;
+ const n=index+1;
+ if(h.mode==="drag"&&(n===1||!hRank.slice(0,h.level+1).includes(n)))return;
+ const values=h.mode==="manual"?h.manual:h.excluded;
+ if(values.has(n))values.delete(n);else values.add(n);
+ hPaint();
+}));
+el("h-drag").onclick=()=>{if(h.mode!=="drag")hReset("drag")};
+el("h-step").onclick=()=>{if(h.mode!=="manual")hReset("manual")};
+el("h-minus").onclick=()=>hLevel(h.level-1);el("h-plus").onclick=()=>hLevel(h.level+1);
+function hStage(stage,focus){h.stage=stage;h.during=false;h.pointer=null;hPaint();el(focus).focus()}
+el("h-preview").onclick=()=>{if(hScope().length)hStage("preview","h-apply")};
+el("h-apply").onclick=()=>hStage("applied","h-undo");
+el("h-back").onclick=()=>hStage("select","h-preview");
+el("h-undo").onclick=()=>hStage("select","h-preview");
+el("h-reset").onclick=()=>hReset();
+
+
+const plans=["Less typing","Fewer app switches","Easier review"];
+const i={mode:"freeze",stage:"idle",index:0,timer:null,contact:null,release:null,lines:[],inserted:""};
+function iClear(){clearTimeout(i.timer);i.timer=null}
+function iSchedule(){
+ iClear();
+ if(i.index===plans.length-1)return;
+ i.timer=setTimeout(()=>{
+  if(i.stage!=="held"&&i.stage!=="moving")return;
+  i.index++;iPaint();iSchedule();
+ },2400);
+}
+function iPaint(){
+ const idle=i.stage==="idle",used=i.stage==="used",held=i.stage==="held",last=i.index===plans.length-1;
+ const frozen=i.mode==="freeze";
+ pressed("i-keep",!frozen);pressed("i-freeze",frozen);
+ el("i-plate").dataset.stage=i.stage;
+ note("i-inserted",used?" "+i.inserted:"");
+ el("i-preview").hidden=used;el("i-title").hidden=idle;
+ note("i-index",idle?"":(i.index+1)+" of "+plans.length);
+ note("i-title",idle?"":plans[i.index]);
+ note("i-detail",idle?"Hold below. Lift when you see a sentence that fits.":i.lines[i.index]);
+ const previous=i.release!==null;
+ el("i-track").style.setProperty("--index",i.index);
+ el("i-marker").style.setProperty("--release",previous?i.release:0);
+ el("i-marker").hidden=!previous;
+ note("i-pin",previous?"Lifted on "+(i.release+1):"");
+ const run=el("i-run");
+ run.setAttribute("aria-pressed",String(held));run.disabled=used;
+ note("i-run",idle?"Hold for suggestions":held?"Lift to read":last?"Hold to replay":"Hold to resume");
+ el("i-use").disabled=idle||held;note("i-use",used?"Undo insertion":"Insert sentence");
+ el("i-back").hidden=idle||used||held||i.index===0;
+ let status="";
+ if(held)status="Preview only. Your paragraph is unchanged.";
+ if(i.stage==="paused")status="Paused on “"+plans[i.index]+"”. Read it against your draft.";
+ if(i.stage==="moving"){
+  status=i.index===i.release&&last?"Last suggestion. Read it against your draft.":i.index===i.release?"The next suggestion will replace this one while you read.":"You lifted on “"+plans[i.release]+"”. The preview now shows “"+plans[i.index]+"”.";
+ }
+ if(used)status="Sentence inserted in your draft.";
+ note("i-status",status);
+}
+function iReset(mode=i.mode){
+ iClear();i.mode=mode;i.stage="idle";i.index=0;i.release=null;i.contact=null;i.inserted="";i.lines=[];iPaint();
+}
+function iHold(id){
+ if(i.contact!==null||i.stage==="used")return;
+ const start=i.stage==="idle"||i.index===plans.length-1;
+ if(start){i.lines=sample.i.slice();i.index=0}
+ i.contact=id;i.release=null;i.stage="held";iSchedule();iPaint();
+}
+function iLift(id){
+ if(i.contact!==id)return;
+ i.contact=null;i.release=i.index;i.stage=i.mode==="freeze"?"paused":"moving";
+ if(i.stage==="paused")iClear();
  iPaint();
 }
-function iLift(id) {
- if(i.contact!==id) return;
- el("i-marker").style.setProperty("--release",i.index); note("i-pin","Lifted on "+(i.index+1)); i.contact=null; i.stage=i.mode==="keep"?"moving":"paused";
- if(i.stage==="paused") iClear(); iPaint();
+function iStopReading(){
+ if(i.stage==="held"||i.stage==="moving"){
+  iClear();i.contact=null;i.release=i.index;i.stage="paused";iPaint();
+ }
 }
 const run=el("i-run");
-run.addEventListener("pointerdown",e=>{ if(e.button===0&&i.contact===null) { run.setPointerCapture(e.pointerId); iHold(e.pointerId) } });
-for(const ev of ["pointerup","pointercancel","lostpointercapture"]) run.addEventListener(ev,e=>iLift(e.pointerId));
-run.addEventListener("keydown",e=>{ if(e.code==="Space"||e.key==="Enter") { e.preventDefault(); if(!e.repeat)iHold("key") } });
-run.addEventListener("keyup",e=>{ if(e.code==="Space"||e.key==="Enter") { e.preventDefault(); iLift("key") } });
-run.addEventListener("blur",()=>{if(i.contact==="key")iLift("key")});
-el("i-keep").onclick=()=>iReset("keep"); el("i-freeze").onclick=()=>iReset("freeze");
-el("i-use").onclick=()=>{ if(i.stage==="paused"||i.stage==="moving") { iClear(); i.stage="used"; iPaint() } };
-el("i-reset").onclick=()=>iReset();
+run.addEventListener("pointerdown",e=>{
+ if(e.button!==0||i.contact!==null)return;
+ try{run.setPointerCapture(e.pointerId)}catch{}
+ iHold(e.pointerId);
+});
+window.addEventListener("pointerup",e=>iLift(e.pointerId));
+for(const event of ["pointercancel","lostpointercapture"])run.addEventListener(event,e=>{if(i.contact===e.pointerId)iStopReading()});
+run.addEventListener("keydown",e=>{if(e.code==="Space"||e.key==="Enter"){e.preventDefault();if(!e.repeat)iHold("key")}});
+run.addEventListener("keyup",e=>{if(e.code==="Space"||e.key==="Enter"){e.preventDefault();iLift("key")}});
+run.addEventListener("blur",()=>{if(i.contact==="key")iStopReading()});
+window.addEventListener("blur",iStopReading);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)iStopReading()});
+el("i-back").onclick=()=>{iClear();i.index=Math.max(0,i.index-1);i.stage="paused";i.release=null;iPaint()};
+for(const [id,mode] of [["i-keep","keep"],["i-freeze","freeze"]]){
+ el(id).onclick=()=>{
+  if(i.mode===mode)return;
+  if(i.stage==="used"){i.mode=mode;iPaint()}else{iReset(mode)}
+ };
+}
+let insertionAtPress=null;
+const insert=el("i-use");
+function rememberInsertion(){
+ if(i.stage==="moving"||i.stage==="paused")insertionAtPress={index:i.index,line:i.lines[i.index]};
+}
+insert.addEventListener("pointerdown",rememberInsertion);
+insert.addEventListener("keydown",e=>{if(e.key==="Enter"||e.code==="Space")rememberInsertion()});
+insert.addEventListener("pointercancel",()=>{insertionAtPress=null});
+insert.addEventListener("blur",()=>{insertionAtPress=null});
+insert.onclick=()=>{
+  if(i.stage==="used"){i.inserted="";i.stage="paused";i.release=null;iPaint();return}
+  if(i.stage!=="moving"&&i.stage!=="paused")return;
+  iClear();const choice=insertionAtPress||{index:i.index,line:i.lines[i.index]};
+  i.index=choice.index;i.inserted=choice.line;i.stage="used";insertionAtPress=null;iPaint();
+};
+el("i-reset").onclick=()=>{insertionAtPress=null;iReset()};
 function show() {
  const tab=({hold:"b",select:"h",lift:"i",b:"b",h:"h",i:"i"})[location.hash.slice(1)] || "b";
- bStop(); h.during=false; h.pointer=null; if(tab!=="i"&&i.stage!=="idle")iReset(); document.body.dataset.study=tab;
+ bStop(); h.during=false; h.pointer=null; if(tab!=="i")iStopReading(); document.body.dataset.study=tab;
  for(const name of ["b","h","i"]) {
   el("panel-"+name).hidden=tab!==name;
   if(name===tab) el("nav-"+name).setAttribute("aria-current","page"); else el("nav-"+name).removeAttribute("aria-current");

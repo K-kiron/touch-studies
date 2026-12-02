@@ -1,0 +1,122 @@
+.eraser {
+  --eh-ink: var(--ink, #17221f);
+  --eh-muted: var(--muted, #52615d);
+  --eh-line: var(--line, #ced4ce);
+  --eh-blue: var(--blue, #254dc7);
+  --eh-wash: var(--blue-wash, #e9efff);
+  --eh-rust: #9e3e32;
+  color: var(--eh-ink);
+}
+.eraser [hidden] { display: none !important; }
+.eraser button, .eraser select { font: inherit; color: inherit; }
+.eraser button { cursor: pointer; }
+.eraser .eh-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.eraser .eh-controls, .eraser .eh-topline, .eraser .eh-review {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.eraser .eh-controls { flex-wrap: wrap; margin-bottom: 20px; }
+.eraser .eh-methods {
+  display: inline-flex; align-items: stretch; padding: 3px; border: 1px solid var(--eh-line);
+  border-radius: 8px; gap: 2px; background: #f2f3ef;
+}
+.eraser .eh-methods button {
+  border: 0; background: transparent; border-radius: 5px; min-height: 38px;
+  padding: 5px 14px; font-size: 14px; font-weight: 540; color: var(--eh-muted);
+}
+.eraser .eh-methods [aria-pressed="true"] { background: #fff; color: var(--eh-ink); box-shadow: 0 1px 4px #18221d26; }
+.eraser .eh-picker select {
+  background: none; border: 0; border-bottom: 1px solid var(--eh-line); min-height: 40px;
+  font-size: 14px; line-height: 1.25; font-weight: 560; cursor: pointer; max-width: 100%;
+}
+.eraser .eh-sheet {
+  padding: clamp(16px, 2.8vw, 34px) clamp(18px, 4vw, 56px);
+  border: 1px solid var(--eh-line); border-radius: 12px; background: #fffefa;
+}
+.eraser .eh-topline { margin-bottom: clamp(16px, 2.4vw, 32px); }
+.eraser .eh-title { color: var(--eh-muted); font-size: 14px; font-weight: 620; }
+.eraser .eh-quiet {
+  border: 0; background: transparent; font-size: 13px; color: var(--eh-muted);
+  text-decoration: underline; text-underline-offset: 4px; min-height: 40px;
+}
+.eraser .eh-surface {
+  position: relative; min-height: 104px; touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.eraser .eh-line {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 3.25vw, 43px); font-weight: 400;
+  line-height: 1.34; letter-spacing: -.032em; margin: 0 0 .42em;
+  overflow-wrap: break-word;
+}
+.eraser .eh-line:last-child { margin-bottom: 0; }
+.eraser .eh-piece, .eraser .eh-insert {
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; border-radius: 2px;
+}
+.eraser .eh-touch, .eraser .eh-word { cursor: pointer; }
+.eraser .eh-seed {
+  color: var(--eh-blue); background: var(--eh-wash);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em;
+}
+@media (hover:hover) {
+  .eraser .eh-touch:hover, .eraser .eh-word:hover { box-shadow: inset 0 -2px currentColor; }
+  .eraser .eh-methods button:hover { color: var(--eh-blue); }
+}
+.eraser .eh-delete {
+  color: var(--eh-rust); background: #fcece7; text-decoration: line-through;
+  text-decoration-color: var(--eh-rust); text-decoration-thickness: 2px; cursor: pointer;
+}
+.eraser .eh-keep { background: #e9eeeb; text-decoration: underline dotted #657369; text-underline-offset: .15em; }
+.eraser .eh-maybe.eh-keep { background: #fbf0d7; text-decoration-color: #875c13; }
+.eraser .eh-insert {
+  background: #deefdf; color: #235c31; text-decoration: underline;
+  text-decoration-thickness: 2px; text-underline-offset: .12em;
+}
+.eraser .eh-callout {
+  display: inline-block; vertical-align: middle; border: 0; background: none;
+  color: var(--eh-muted); font: 550 12px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0; padding: 6px 3px; white-space: nowrap;
+}
+.eraser .eh-callout.is-uncertain { color: #79540d; }
+.eraser .eh-finger, .eraser .eh-trail { position: absolute; pointer-events: none; z-index: 2; }
+.eraser .eh-finger {
+  width: 24px; height: 24px; border: 2px solid var(--eh-blue); background: #4263eb23;
+  border-radius: 50%; transform: translate(-50%,-50%);
+}
+.eraser .eh-trail { height: 2px; background: #4566d880; transform-origin: 0 50%; }
+.eraser .eh-instruction {
+  margin-top: clamp(21px, 3vw, 36px); padding-top: 15px; border-top: 1px solid var(--eh-line);
+  color: var(--eh-blue); font-size: 14px; line-height: 1.45;
+}
+.eraser .eh-review {
+  padding: 15px 0 10px; align-items: center; flex-wrap: wrap;
+}
+.eraser .eh-review-text { display: flex; gap: 3px 12px; align-items: baseline; flex-wrap: wrap; }
+.eraser .eh-stage { font-size: 16px; letter-spacing: -.02em; }
+.eraser .eh-summary { font-size: 14px; color: var(--eh-muted); }
+.eraser .eh-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.eraser .eh-actions button {
+  min-height: 41px; padding: 8px 15px; border: 1px solid var(--eh-line); background: transparent;
+  border-radius: 6px; font-size: 14px; font-weight: 550;
+}
+.eraser .eh-actions [data-eh-apply] { color: white; background: var(--eh-blue); border-color: var(--eh-blue); }
+.eraser .eh-actions button:disabled { opacity: .45; cursor: default; }
+.eraser .eh-variant {
+  display: inline-flex; gap: 8px; align-items: center; color: var(--eh-muted); font-size: 13px;
+  min-height: 42px; margin-top: 5px; cursor: pointer;
+}
+.eraser .eh-variant input { accent-color: var(--eh-blue); width: 16px; height: 16px; margin: 0; }
+.eraser .eh-empty { font-style: italic; color: var(--eh-muted); }
+@media (max-width:650px) {
+  .eraser .eh-controls { gap: 6px 16px; margin-bottom: 10px; }
+  .eraser .eh-methods button { padding: 6px 9px; font-size: 13px; }
+  .eraser .eh-picker select { font-size: 13px; }
+  .eraser .eh-sheet { padding: 11px 15px 15px; }
+  .eraser .eh-line { font-size: clamp(23px, 5.65vw, 32px); line-height: 1.36; margin-bottom: .50em; }
+  .eraser .eh-topline { margin-bottom: 10px; }
+  .eraser .eh-instruction { font-size: 13px; }
+  .eraser .eh-review { gap: 9px; }
+  .eraser .eh-review-text { width: 100%; }
+}

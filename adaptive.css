@@ -1,0 +1,89 @@
+.adaptive {
+  --am-ink: #24272b;
+  --am-faint: #61666b;
+  --am-accent: #244ab0;
+  --am-light: #e8edfa;
+  --am-rule: #d8d8d1;
+  color: var(--am-ink);
+  min-width: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.adaptive button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.adaptive button:focus-visible, .adaptive .am-stage:focus-visible {outline: 3px solid #758fe4; outline-offset: 2px;}
+.adaptive button:disabled {opacity: .42; cursor: default;}
+.adaptive .am-modes {display: flex; gap: 2px; width: fit-content; max-width: 100%; padding: 3px; border: 1px solid var(--am-rule); border-radius: 7px; background: #efefeb;}
+.adaptive .am-modes button {
+  border: 0; border-radius: 4px; padding: 8px 15px; min-height: 37px;
+  background: transparent; color: var(--am-faint); font-size: 13px; font-weight: 550; line-height: 1.25;
+}
+.adaptive .am-modes button[aria-pressed="true"] {background: #fff; color: var(--am-accent); box-shadow: 0 1px 3px #1e23371e;}
+.adaptive .am-document {margin-top: 18px; border: 1px solid var(--am-rule); background: #fffefa; border-radius: 7px; overflow: hidden;}
+.adaptive .am-heading {padding: 16px 22px 12px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px solid #e7e6df;}
+.adaptive .am-heading strong {font-size: 14px; font-weight: 650;}
+.adaptive .am-heading [data-am="result"] {font-size: 16px; font-weight: 650; color: var(--am-accent); text-align: right;}
+.adaptive .am-stage {position: relative; isolation: isolate; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; font-size: 0;}
+.adaptive .am-lines {position: relative; padding: 13px 22px; z-index: 1; pointer-events: none;}
+.adaptive .am-line {position: relative; display: block; padding: 13px 0 13px 32px; line-height: 1.28; font-family: Georgia, "Times New Roman", serif; font-size: clamp(21px,2.15vw,32px); letter-spacing: -.025em;}
+.adaptive .am-number {position: absolute; left: 0; top: 50%; translate: 0 -50%; font: 10px/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .04em; color: #747a80;}
+.adaptive .am-selected .am-number {color: var(--am-accent);}
+.adaptive .am-words {-webkit-box-decoration-break: clone; box-decoration-break: clone;}
+.adaptive .am-selected .am-words {background: var(--am-light); color: #183b93;}
+.adaptive[data-am-mapping="core"] .am-line:not(.am-selected) .am-words {background: #f0f0ea;}
+.adaptive[data-am-mapping="core"] .am-words {outline: 1px solid #9398a04a;}
+.adaptive[data-am-state="editing"] .am-selected .am-words::after {content: ""; margin-left: 1px; display: inline-block; width: 2px; height: .95em; background: var(--am-accent); vertical-align: -.1em;}
+.adaptive .am-map, .adaptive .am-markers {position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none;}
+.adaptive .am-map {z-index: 0;}
+.adaptive .am-markers {z-index: 2;}
+.adaptive .am-map path {stroke: #858a90; fill: none; stroke-width: 1; stroke-dasharray: 2.5 3.5; opacity: .8;}
+.adaptive .am-link {stroke: #3655a3; stroke-width: 1.4; fill: none;}
+.adaptive [data-am="estimate"] {stroke: #2550b5; fill: #fffefa; fill-opacity: .5; stroke-width: 1.6;}
+.adaptive .am-touch-dot {fill: #a6401a; stroke: white; stroke-width: 1;}
+.adaptive .am-touch-halo {fill: #f5a67a44; stroke: #a6401a; stroke-width: 1.3;}
+.adaptive .am-legend {border-top: 1px solid #e7e6df; display: flex; flex-wrap: wrap; gap: 8px 19px; padding: 11px 22px; color: var(--am-faint); font-size: 13px;}
+.adaptive .am-legend span {display: inline-flex; align-items: center; gap: 6px;}
+.adaptive .am-legend i {display: inline-block;}
+.adaptive .am-key-touch {width: 9px; height: 9px; border-radius: 50%; background: #a6401a; border: 2px solid #f1c6ae;}
+.adaptive .am-key-estimate {width: 10px; height: 10px; border: 1.5px solid #2550b5; border-radius: 50%;}
+.adaptive .am-key-edge {width: 15px; border-top: 1.5px dashed #858a90;}
+.adaptive .am-tools, .adaptive .am-examples, .adaptive .am-model, .adaptive .am-model > div {display: flex; align-items: center; flex-wrap: wrap;}
+.adaptive .am-tools {justify-content: space-between; gap: 9px; padding-top: 15px;}
+.adaptive .am-examples {gap: 7px;}
+.adaptive .am-examples > span {color: var(--am-faint); font-size: 12px; margin-right: 1px;}
+.adaptive .am-examples button, .adaptive .am-start {border: 1px solid var(--am-rule); background: transparent; border-radius: 5px; min-height: 38px; padding: 6px 12px; font-size: 13px;}
+.adaptive .am-start {background: var(--am-accent); color: white; border-color: var(--am-accent); font-weight: 600; min-width: 91px;}
+.adaptive .am-feedback {min-height: 1.4em; font-size: 13px; color: var(--am-faint); line-height: 1.5; margin: 12px 0;}
+.adaptive .am-model {border-top: 1px solid var(--am-rule); padding: 7px 0; gap: 2px 12px; justify-content: space-between; font-size: 12px; color: var(--am-faint);}
+.adaptive .am-model strong {font-weight: 550; color: var(--am-ink); margin-left: 5px;}
+.adaptive .am-model > div {gap: 10px;}
+.adaptive .am-model button {border: 0; padding: 6px 0; min-height: 37px; background: transparent; font-size: 12px; color: var(--am-accent); text-decoration: underline; text-underline-offset: 3px;}
+.adaptive .am-calibration {position: absolute; z-index: 4; inset: 0; background: #f9faf6;}
+.adaptive .am-calibration[hidden] {display: none;}
+.adaptive .am-cal-target {position: absolute; width: 37px; height: 37px; box-sizing: border-box; border: 1px solid #9baac9; border-radius: 50%; transform: translate(-50%,-50%); background: #edf1f9; pointer-events: none;}
+.adaptive .am-cal-target::before,.adaptive .am-cal-target::after {content: ""; position: absolute; background: var(--am-accent); top: 50%; left: 50%; transform: translate(-50%,-50%);}
+.adaptive .am-cal-target::before {width: 18px; height: 1px;}
+.adaptive .am-cal-target::after {width: 1px; height: 18px;}
+@media (max-width: 600px) {
+  .adaptive .am-document {margin-top: 12px;}
+  .adaptive .am-modes {width: 100%; box-sizing: border-box;}
+  .adaptive .am-modes button {flex: 1 1 0; min-height: 42px; padding: 6px 4px; font-size: 12px;}
+  .adaptive .am-heading {padding: 13px 12px 10px;}
+  .adaptive .am-heading [data-am="result"] {font-size: 13px;}
+  .adaptive .am-lines {padding: 10px 12px;}
+  .adaptive .am-line {padding: 12px 0 12px 22px; font-size: 21px;}
+  .adaptive .am-legend {padding: 9px 12px; gap: 6px 10px; font-size: 11px;}
+  .adaptive .am-feedback {margin: 10px 0; font-size: 12px;}
+  .adaptive .am-tools {padding-top: 10px;}
+  .adaptive .am-examples {gap: 6px;}
+  .adaptive .am-examples button,.adaptive .am-start {font-size: 12px; padding: 6px 9px; min-height: 40px;}
+}
+@media (max-width: 380px) {
+  .adaptive .am-examples > span {display: none;}
+  .adaptive .am-start {min-width: 70px;}
+  .adaptive .am-line {font-size: 20px;}
+}

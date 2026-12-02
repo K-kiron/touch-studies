@@ -1,51 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="description" content="Try three ways to edit a message with touch."><title>Touch editing</title><style>*{box-sizing:border-box}
-:root{--ink:#202627;--muted:#566260;--line:#cdd3d0;--accent:#175c50;--tint:#dbece1;--paper:#fff;--sans:"Helvetica Neue",Arial,sans-serif;--serif:Georgia,"Iowan Old Style",serif;color-scheme:light;font-family:var(--sans);color:var(--ink);background:#f6f7f5;-webkit-font-smoothing:antialiased}
-body{margin:0}[hidden]{display:none!important}button,input{font:inherit}button,a,summary,input{-webkit-tap-highlight-color:transparent}a{color:inherit}button,summary{cursor:pointer}button{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:8px 13px;line-height:1.3}button:disabled{cursor:default;color:#67736e;background:#f1f3f0}button:focus-visible,a:focus-visible,summary:focus-visible,li:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-main{width:min(100% - 48px,900px);margin:0 auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line);min-height:72px}.brand{font-size:19px;font-weight:650;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:clamp(12px,2.1vw,31px);align-self:stretch}nav a{display:flex;align-items:center;position:relative;text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap}nav a[aria-current]{color:var(--accent);font-weight:650}nav a[aria-current]:after{content:"";height:2px;position:absolute;bottom:-1px;width:100%;background:var(--accent)}
-section,footer{max-width:760px;margin:0 auto}section{padding-top:clamp(25px,5vh,54px)}.top{display:flex;gap:15px;align-items:center;justify-content:space-between}h1{font-size:clamp(29px,3.1vw,43px);line-height:1.08;letter-spacing:-.05em;font-weight:570;margin:0}.reset{background:none;border:0;font-size:14px;color:var(--muted);padding:9px 3px;text-decoration:underline;text-underline-offset:3px}.toolbar{margin:22px 0 0}.switch{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:7px;background:#e9ece8;gap:1px}.switch button{background:transparent;border:1px solid transparent;border-radius:4px;padding:6px 12px;font-size:14px}.switch button[aria-pressed=true]{background:white;border-color:#c8cfca;color:var(--accent);font-weight:650}
-.hint{font-size:15px;line-height:1.5;margin:13px 0;color:#384340}.editor{background:white;border:1px solid var(--line);border-radius:8px;position:relative;overflow:hidden}.passage,.match-doc,.plan{padding:25px 32px 23px}.label,.dataline,.readout,.status{font-size:13px;line-height:1.45}.label{color:var(--muted);font-weight:600}.dataline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-.source,.copy,.paper-pad,.line-text,.plan>p{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}.source{font-size:clamp(28px,2.55vw,36px);line-height:1.44;margin:10px 0 0;max-width:38ch}.passage,#h-seed,.paper-pad,#i-run{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.anchor{font:inherit;color:var(--accent);letter-spacing:inherit;white-space:nowrap;border:0;border-radius:2px;background:transparent;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em;padding:0;cursor:grab}.anchor:hover,.anchor.bound{background:var(--tint)}.passage[data-held=true] .bound{color:white;background:var(--accent);cursor:grabbing}
-.rewrite,.readout{padding:19px 32px 20px;border-top:1px solid #e0e5e1}.copy,.placeholder{font-size:clamp(22px,2vw,30px);line-height:1.35;margin:10px 0 4px;min-height:1.65em}.placeholder{font-size:20px;font-family:var(--serif);font-style:italic;color:var(--muted)}[data-chosen=false] .copy,[data-chosen=true] .placeholder{display:none}.copy span,.copy mark{display:inline-block}.copy mark{border-radius:2px;background:var(--tint);color:var(--accent)}.tether{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);opacity:.7;pointer-events:none;visibility:hidden}.receding-word{position:fixed;color:var(--muted);pointer-events:none;z-index:5;transform-origin:left}
-.status{margin:0;padding:10px 32px;border-top:1px solid #e3e8e3;background:#f5f7f4;color:var(--muted)}.status:empty{display:none}.slider{display:flex;align-items:center;gap:12px;max-width:430px;font-size:14px;margin:10px 0 0}.slider input{min-width:60px;flex:1;height:30px;accent-color:var(--accent)}
-details{border-bottom:1px solid #dee3df;font-size:14px;color:var(--muted)}details summary{display:list-item;width:fit-content;padding:13px 0}details summary::marker{color:#64726a;font-size:.8em}details p{margin:0 0 12px;line-height:1.45}.drawer{padding:4px 0 12px}.paper-pad{font-size:25px;line-height:1.4;padding:12px 14px;background:white;border-left:2px solid var(--line)}.removed{color:#942d2c;background:#ffe1dd;text-decoration:line-through}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:14px;min-height:37px}.drawer .actions{margin-bottom:9px}
-.sentences{position:relative;margin:12px 0 0;padding:0;list-style:none}.sentences li{position:relative;display:grid;grid-template-columns:25px 1fr 16px;align-items:baseline;column-gap:11px;padding:9px 0}.number{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}.line-text{width:fit-content;font-size:clamp(22px,2.05vw,29px);line-height:1.3}.chosen .line-text{background:var(--tint);color:#18483e;box-shadow:3px 0 var(--tint),-3px 0 var(--tint)}.tick{color:var(--accent);font-weight:bold}#h-seed{cursor:ew-resize}#h-plate:is([data-level="1"],[data-level="2"]) .sentences:before{content:"";position:absolute;left:-10px;top:14%;height:70%;border:1.5px solid var(--accent);border-right:0;width:5px;border-radius:3px 0 0 3px}
-.plan{min-height:168px}.plan h2{font:400 clamp(32px,3vw,44px)/1.14 var(--serif);letter-spacing:-.045em;margin:12px 0 9px}.plan>p{font-size:clamp(21px,1.9vw,26px);line-height:1.39;margin:0}.timeline{display:flex;justify-content:space-between;position:relative;margin:14px 4px 22px;max-width:400px}.timeline:before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:#a3afa8}.timeline i{width:9px;height:9px;background:white;border:1px solid var(--accent);border-radius:50%;position:relative}.timeline b{position:absolute;top:0;left:calc(var(--index)*(100% - 9px)/2);width:9px;height:9px;background:var(--accent);border-radius:50%;transition:left .19s ease;outline:2px solid var(--tint);outline-offset:2px}
-#i-marker{display:none;position:absolute;left:calc(var(--release,0)*(100% - 9px)/2 + 3px);top:-4px;height:16px;border-left:2px dashed var(--accent)}#i-plate:is([data-stage=moving],[data-stage=paused],[data-stage=used]) #i-marker{display:block}#i-plate:is([data-stage=idle],[data-stage=held]) #i-pin{visibility:hidden}#i-run{color:white;background:var(--accent);border-color:var(--accent)}#i-run[aria-pressed=true]{background:#0c4239}
-.contact{pointer-events:none;position:fixed;z-index:6;width:35px;height:35px;border:1.5px solid var(--accent);border-radius:50%;box-shadow:0 0 0 3px #ffffff9c;transform:translate(-50%,-50%)}
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-block:21px;color:var(--muted);font-size:12px;line-height:1.6}footer a,#fresh{text-underline-offset:3px}#fresh{font:inherit;border:0;padding:1px 4px;background:none;text-decoration:underline;color:var(--accent)}#feedback:not(:empty){padding-left:5px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:620px){main{width:calc(100% - 32px)}.mast{display:block;min-height:0;padding-top:15px}.brand{font-size:18px}nav{gap:18px;overflow-x:auto}nav a{min-height:47px;font-size:13px}section{padding-top:23px}h1{font-size:29px}.toolbar{margin-top:14px}.hint{font-size:14px;line-height:1.4;margin:10px 0 13px}.passage,.match-doc,.plan,.rewrite,.readout{padding:16px 18px}.source{font-size:27px;line-height:1.43}.copy{font-size:23px;min-height:1.4em}.placeholder{font-size:18px}.status{padding:9px 18px;font-size:12px}.label,.dataline,.readout{font-size:12px}.sentences li{grid-template-columns:19px 1fr 12px;gap:6px}.line-text{font-size:22px}.plan{min-height:172px}footer{margin-block:15px;font-size:11px}.switch button{min-height:34px}details summary{min-height:42px}.reset{min-height:42px}.actions button{min-height:44px}}
-@media(max-width:360px){main{width:calc(100% - 22px)}nav{gap:12px}nav a{font-size:12px}.source{font-size:25px}}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="description" content="Three ways to edit text by touch."><title>Touch editing</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf7ef;--ink:#272623;--muted:#615e56;--line:#d7d1c4;--accent:#283daf;--wash:#e0e5ff;--s:"Helvetica Neue",Arial,sans-serif;--t:"Baskerville","Iowan Old Style",Georgia,serif;--m:ui-monospace,Consolas,monospace;background:var(--paper);color:var(--ink);font-family:var(--s);-webkit-font-smoothing:antialiased}
+body{margin:0}button,input{font:inherit}button{color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}a{color:inherit}button:disabled{cursor:default;opacity:.49}button,a,summary,input{-webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible,a:focus-visible,li:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mast{display:flex;align-items:stretch;justify-content:space-between;gap:18px;max-width:1320px;margin:0 auto;padding:0 clamp(22px,5vw,85px);height:80px;position:relative}
+.mast:after{content:"";position:absolute;inset:auto clamp(22px,5vw,85px) 0;height:1px;background:var(--line)}
+.brand{align-self:center;text-decoration:none;font:italic 36px/1 var(--t);letter-spacing:-.065em}
+nav{display:flex;gap:clamp(15px,3vw,43px)}nav a{display:flex;align-items:center;font:500 15px var(--s);text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:0;z-index:1}nav a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:650}
+main{width:min(100% - 72px,905px);margin:auto}section{margin-top:clamp(35px,6vh,74px)}
+.dochead{display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font:550 clamp(17px,1.5vw,21px)/1.25 var(--s);letter-spacing:-.035em;margin:0}
+.reset{display:flex;gap:6px;align-items:center;min-height:44px;font-size:13px;color:var(--muted);padding:5px 2px}.reset:before{content:"↺";font:20px var(--s)}
+.editor{position:relative;margin:10px 0 0;padding:12px 0 21px}.passage,.sentences,.paper-pad,#i-run{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.source{font:400 clamp(42px,4.7vw,67px)/1.18 var(--t);letter-spacing:-.047em;max-width:24ch;margin:0;padding:9px 0 10px}
+.anchor{font:italic 1em/1.2 var(--t);letter-spacing:-.045em;position:relative;display:inline-block;white-space:nowrap;color:var(--accent);background:transparent;border:0;border-radius:2px;padding:0 .025em;margin:0;cursor:grab;touch-action:none}
+.anchor:before{content:"";position:absolute;bottom:.01em;left:.035em;right:.035em;height:2px;background:currentColor;transform:rotate(-.65deg);transform-origin:center}
+.anchor:after{content:"";position:absolute;inset:0 -2px -3px;pointer-events:auto}.anchor.bound{color:var(--accent);background:var(--wash)}[data-held=true] .anchor.bound{background:var(--accent);color:white;cursor:grabbing}
+.source [data-dropped=true]{color:#7e7c75;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#918d80}.anchor[data-dropped=true]:before{opacity:.33}
+.instruct{display:flex;align-items:center;gap:12px;color:var(--accent);margin:15px 0 9px}.direction{font:normal 25px/1 var(--s);min-width:28px;text-align:center}.hint{margin:0;max-width:60ch;font:15px/1.45 var(--s)}.cap{font:600 12px/1.4 var(--s);letter-spacing:.005em;color:var(--muted)}
+.rewrite{border-left:2px solid var(--accent);margin:23px 0 0;padding:1px 0 2px 15px}.measure,.readout,.plan-controls{display:flex;align-items:center;gap:13px}
+.measure>span:last-child,.readout>span:nth-child(2),#i-pin{font:12px/1.4 var(--m);color:var(--muted);font-variant-numeric:tabular-nums}
+#b-plate:not([data-compressed=true]) .rewrite{display:none}.copy{font:400 clamp(27px,2.65vw,38px)/1.3 var(--t);letter-spacing:-.032em;margin:6px 0 0}.copy span,.copy mark{display:inline-block}.copy mark{font-style:italic;color:var(--accent);background:transparent}.receding-word{position:fixed;pointer-events:none;z-index:5;color:var(--muted);transform-origin:left}
+#b-plate{min-height:clamp(290px,36vh,345px)}.slider{display:flex;align-items:center;gap:14px;font-size:14px;max-width:450px;padding:10px 0}.slider input{min-width:0;flex:1;accent-color:var(--accent);height:34px}.slider input:disabled{opacity:.55}
+.modes{border-top:1px solid var(--line);padding:14px 0 10px;display:flex;align-items:center;gap:22px}.modes>span{font-size:13px;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:16px}.switch button{font:500 14px/1.2 var(--s);color:var(--muted);padding:0;min-height:44px;display:flex;align-items:center;gap:7px}.switch button:before{content:"";width:9px;height:9px;border:1px solid #837f75;border-radius:50%;box-sizing:border-box}.switch button[aria-pressed=true]{color:var(--accent);font-weight:650}.switch button[aria-pressed=true]:before{background:var(--accent);border-color:var(--accent)}
+details{font:14px/1.5 var(--s);color:var(--muted)}summary{width:fit-content;cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;min-height:36px}summary::-webkit-details-marker{display:none}summary:before{content:"+";font:18px/1 var(--m);color:var(--ink)}details[open]>summary:before{content:"−"}details p{margin:4px 0 12px;max-width:65ch}
+.drawer{padding:3px 0 12px}.paper-pad{font:27px/1.35 var(--t);color:var(--ink);padding:12px 0;max-width:39ch}.removed{color:#9b352d;background:#f8dfd7;text-decoration:line-through}.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.actions button{min-height:44px;padding:4px 4px;text-decoration:underline;text-underline-offset:4px;color:var(--accent);font-size:14px}
+footer{margin:17px 0 18px;border-top:1px solid var(--line);padding:13px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;line-height:1.45}
+footer a,#fresh{text-decoration:underline;text-underline-offset:3px}#fresh{font:inherit;color:var(--accent)}#feedback:not(:empty){margin-left:5px}
+.sentences{position:relative;list-style:none;margin:0;padding:0}.sentences li{display:grid;grid-template-columns:24px 1fr 18px;position:relative;gap:12px;align-items:baseline;padding:10px 0}
+.number{font:12px var(--m);color:var(--muted)}.line-text{width:fit-content;font:400 clamp(26px,2.6vw,39px)/1.25 var(--t);letter-spacing:-.027em}.chosen .line-text{color:var(--accent);background:var(--wash);box-shadow:3px 0 var(--wash),-3px 0 var(--wash)}.chosen .number,.tick{color:var(--accent)}.tick{font-size:15px}#h-seed{cursor:ew-resize;touch-action:none}#h-plate:is([data-level="1"],[data-level="2"]) .sentences:before{content:"";position:absolute;left:-10px;top:14%;height:70%;border:1.5px solid var(--accent);border-right:0;width:5px}
+.readout{margin:16px 0 0}.readout .actions{margin-left:8px}.plan{min-height:180px}.plan h2{font:italic 400 clamp(48px,5.2vw,74px)/1.1 var(--t);letter-spacing:-.053em;margin:11px 0 7px;color:var(--accent)}.plan>p{font:normal clamp(24px,2.45vw,34px)/1.3 var(--t);letter-spacing:-.024em;margin:0;max-width:43ch}.plan-controls{margin:21px 0 15px;min-height:15px}
+.timeline{width:min(65%,290px);margin:0 5px;display:flex;justify-content:space-between;position:relative}.timeline:before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:#a9a59c}.timeline i,.timeline b{width:9px;height:9px;position:relative;border:1px solid var(--accent);background:var(--paper);border-radius:50%}.timeline b{position:absolute;top:0;left:calc(var(--index)*(100% - 9px)/2);background:var(--accent);outline:3px solid var(--wash);outline-offset:2px;transition:left .18s ease}
+#i-marker{display:none;position:absolute;left:calc(var(--release,0)*(100% - 9px)/2 + 3px);top:-4px;height:16px;border-left:2px dashed var(--accent)}#i-plate:is([data-stage=moving],[data-stage=paused],[data-stage=used]) #i-marker{display:block}#i-plate:is([data-stage=idle],[data-stage=held]) #i-pin{visibility:hidden}
+#i-run{background:var(--accent);color:white;padding:9px 16px;text-decoration:none;border-radius:3px}#i-run[aria-pressed=true]{background:#1c2a7b}.status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.contact{position:fixed;z-index:6;width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;outline:2px solid #fff9;transform:translate(-50%,-50%);pointer-events:none}
+.gesture{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;color:var(--accent)}.gesture line{stroke:currentColor;stroke-width:2;stroke-dasharray:4 4}.gesture .start{fill:currentColor;stroke:var(--paper);stroke-width:1.5}.gesture .finger{fill:#c8d4ff59;stroke:currentColor;stroke-width:1.5}
+.anchor.bound:before{height:3px}.anchor.bound:after{inset:auto auto -.06em -.025em;width:.15em;height:.15em;background:currentColor;border-radius:50%;pointer-events:none}
+.anchor:not(.bound):not([data-dropped=true]){background:linear-gradient(transparent 77%,#d8dffb 77%,#d8dffb 92%,transparent 92%)}
+.anchor:not(.bound):after{inset:auto -.01em -.045em auto;width:.12em;height:.12em;background:currentColor;border-radius:0 50% 50%;pointer-events:none}
+@media(max-width:700px){.mast{height:65px;padding-inline:20px}.mast:after{inset-inline:20px}.brand{font-size:29px}nav{gap:18px}nav a{font-size:14px}main{width:calc(100% - 40px)}section{margin-top:24px}.dochead{gap:8px}.editor{padding-top:6px;margin-top:3px}.source{font-size:clamp(32px,8.7vw,48px);line-height:1.29;letter-spacing:-.035em;max-width:24ch}.anchor{min-height:44px;line-height:1.21}.source .anchor:before{bottom:.07em}.instruct{margin-top:13px;gap:10px}.hint{font-size:14px}.rewrite{margin-top:18px}.copy{font-size:26px}.modes{padding-top:5px;gap:15px}.switch{gap:13px}.switch button{font-size:13px}summary{min-height:44px}.line-text{font-size:26px}.sentences li{grid-template-columns:20px 1fr 12px;gap:8px}.sentences li .tick{font-size:12px}.plan{min-height:167px}.plan h2{font-size:45px}.plan>p{font-size:24px}#b-plate{min-height:270px}.readout{flex-wrap:wrap}.cap,.measure>span:last-child{font-size:12px}}
+@media(max-width:360px){.mast{padding-inline:14px;gap:8px}.mast:after{inset-inline:14px}nav{gap:11px}.brand{font-size:26px}nav a{font-size:13px}main{width:calc(100% - 28px)}.source{font-size:32px}.switch{gap:11px}.modes{gap:12px}}
+@media(max-width:700px){.source{line-height:max(56px,1.52em)}.anchor{min-height:48px}.source .anchor:after{bottom:.015em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
-<body><main><header class="mast"><a class="brand" href="#hold">Touch editing</a><nav aria-label="Interactions"><a id="nav-b" href="#hold">Shorten a message</a><a id="nav-h" href="#select">Select sentences</a><a id="nav-i" href="#lift">Preview an idea</a></nav></header>
+<body><header class="mast"><a class="brand" href="#hold">Touch editing</a><nav aria-label="Interactions"><a id="nav-b" href="#hold">Shorten</a><a id="nav-h" href="#select">Select</a><a id="nav-i" href="#lift">Preview</a></nav></header>
+<main>
 <section id="panel-b" aria-labelledby="title-b">
-<div class="top"><h1 id="title-b">Weekend availability</h1><button class="reset" id="b-reset">Reset</button></div>
-<div class="toolbar"><div class="switch" role="group" aria-label="Protection gesture"><button id="b-hold" aria-pressed="true">Hold a detail</button><button id="b-lock" aria-pressed="false">Tap to lock</button></div></div><p class="hint" id="b-hint"></p>
-<div id="b-plate" class="editor"><svg id="b-tether" class="tether" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-<div class="passage" id="b-pad"><div class="label">Message</div><p class="source">I can meet on <button class="anchor" data-anchor="Friday after 2 PM">Friday after 2 PM</button>. <button class="anchor" data-anchor="Saturday morning">Saturday morning</button> also works.</p></div>
-<div class="rewrite"><div class="dataline"><span class="label" id="b-output-label">Rewrite</span><span id="b-count"></span></div><p class="copy" id="b-copy"></p><p class="placeholder">The shorter message will appear here.</p>
-<div class="slider" id="b-slider-wrap" hidden><label for="b-slider">Shorten</label><input type="range" id="b-slider" min="0" max="3" step="1" value="0"><span class="sr" id="b-level"></span></div></div>
-<p class="status" role="status" id="b-status"></p></div>
-<details id="paper-example"><summary>Compare with the paper’s pinch-to-shorten</summary><div class="drawer"><p>Pinch inward over the passage to mark words from the end. You can also use the slider.</p><p class="paper-pad" id="paper-pad" aria-label="End-anchored deletion preview"></p><div class="slider"><label for="paper-range">Words to remove</label><input type="range" min="0" value="0" step="1" id="paper-range"><span id="paper-count"></span></div><div class="actions"><button id="paper-apply">Remove marked words</button><button id="paper-restore">Restore</button></div><p id="paper-status" role="status"></p></div></details>
-<details><summary>Keyboard and trackpad controls</summary><p id="b-help"></p></details></section>
+<div class="dochead"><h1 id="title-b">Weekend availability</h1><button class="reset" id="b-reset">Reset</button></div>
+<div class="editor" id="b-plate"><svg class="gesture" id="gesture-trace" aria-hidden="true" hidden><line/><circle class="start" r="5"/><circle class="finger" r="13"/></svg><div class="passage" id="b-pad"><p class="source"><span data-words>I can meet on</span> <button class="anchor" data-anchor="Friday after 2 PM">Friday after 2 PM</button>. <button class="anchor" data-anchor="Saturday morning">Saturday morning</button> <span data-words>also works.</span></p></div>
+<div class="instruct"><i class="direction" aria-hidden="true">←</i><p class="hint" id="b-hint"></p></div>
+<div class="rewrite"><div class="measure"><span class="cap" id="b-output-label">Rewrite</span><span id="b-count"></span></div><p class="copy" id="b-copy"></p></div>
+<div class="slider" id="b-slider-wrap" hidden><label for="b-slider">Shorten</label><input type="range" id="b-slider" min="0" max="3" step="1" value="0"><span class="sr" id="b-level"></span></div>
+<p class="sr" role="status" id="b-status"></p></div>
+<div class="modes"><span>Gesture</span><div class="switch" role="group" aria-label="Protection gesture"><button id="b-hold" aria-pressed="true">Hold a detail</button><button id="b-lock" aria-pressed="false">Tap to lock</button></div></div>
+<details id="paper-example"><summary>Try the paper’s pinch to delete</summary><div class="drawer"><p>Pinch this passage inward to mark its last words for deletion. The slider does the same thing.</p><p class="paper-pad" id="paper-pad" aria-label="End-anchored deletion preview"></p><div class="slider"><label for="paper-range">Remove words</label><input type="range" min="0" value="0" step="1" id="paper-range"><span id="paper-count"></span></div><div class="actions"><button id="paper-apply">Remove marked words</button><button id="paper-restore">Restore</button></div><p id="paper-status" role="status"></p></div></details>
+<details><summary>Touch, trackpad &amp; keyboard</summary><p id="b-help"></p></details></section>
 <section id="panel-h" aria-labelledby="title-h" hidden>
-<div class="top"><h1 id="title-h">Which findings are ours?</h1><button class="reset" id="h-reset">Reset</button></div>
-<div class="toolbar"><div class="switch" role="group" aria-label="Selection gesture"><button id="h-drag" aria-pressed="true">Drag to select</button><button id="h-step" aria-pressed="false">Step controls</button></div></div><p class="hint" id="h-hint"></p>
-<div class="editor" id="h-plate"><div class="match-doc"><div class="label">Study findings</div><ol class="sentences" aria-label="Study findings">
-<li tabindex="0" id="h-seed" aria-label="Sentence 01. Our participants finished their edits sooner. Drag or use arrow keys to change the selection."><span class="number">01</span><span class="line-text">Our participants finished their edits sooner.</span><span class="tick" aria-hidden="true"></span></li>
+<div class="dochead"><h1 id="title-h">Which findings are ours?</h1><button class="reset" id="h-reset">Reset</button></div>
+<div class="editor" id="h-plate"><ol class="sentences" aria-label="Study findings">
+<li tabindex="0" id="h-seed" aria-label="Our participants finished their edits sooner. Drag this sentence or use the arrow keys to change the selection."><span class="number">01</span><span class="line-text">Our participants finished their edits sooner.</span><span class="tick" aria-hidden="true"></span></li>
 <li><span class="number">02</span><span class="line-text">Earlier studies also found faster edits.</span><span class="tick" aria-hidden="true"></span></li>
-<li><span class="number">03</span><span class="line-text">In our study, revisions took less time.</span><span class="tick" aria-hidden="true"></span></li></ol></div>
-<div class="readout"><span id="h-count"></span><div id="h-stepper" class="actions" hidden><button id="h-minus" aria-label="Narrow selection">− Narrow</button><button id="h-plus" aria-label="Widen selection">+ Widen</button></div></div><p class="status" role="status" id="h-status"></p></div>
-<details><summary>Keyboard and trackpad controls</summary><p>Click and hold the first sentence on a trackpad, then drag right or left. With a keyboard, focus the first sentence and use the arrow keys.</p></details></section>
+<li><span class="number">03</span><span class="line-text">In our study, revisions took less time.</span><span class="tick" aria-hidden="true"></span></li></ol>
+<div class="instruct"><i class="direction" aria-hidden="true">↔</i><p class="hint" id="h-hint"></p></div>
+<div class="readout"><span class="cap">Selected</span><span id="h-count"></span><div id="h-stepper" class="actions" hidden><button id="h-minus" aria-label="Narrow selection">− Narrow</button><button id="h-plus" aria-label="Widen selection">+ Widen</button></div></div><p class="sr" role="status" id="h-status"></p></div>
+<div class="modes"><span>Gesture</span><div class="switch" role="group" aria-label="Selection gesture"><button id="h-drag" aria-pressed="true">Drag to select</button><button id="h-step" aria-pressed="false">Step controls</button></div></div>
+<details><summary>Touch, trackpad &amp; keyboard</summary><p>Start on the first sentence and drag right or left. With a keyboard, focus that sentence and use the arrow keys.</p></details></section>
 <section id="panel-i" aria-labelledby="title-i" hidden>
-<div class="top"><h1 id="title-i">Writing on a phone</h1><button class="reset" id="i-reset">Reset</button></div>
-<div class="toolbar"><div class="switch" role="group" aria-label="Behavior after lifting"><button id="i-keep" aria-pressed="true">Keep moving</button><button id="i-freeze" aria-pressed="false">Freeze on lift</button></div></div><p class="hint" id="i-hint"></p>
-<div class="editor" id="i-plate"><div class="plan"><div class="dataline"><span class="label" id="i-label"></span><span id="i-index"></span></div><h2 id="i-title"></h2><p id="i-detail"></p></div>
-<div class="readout"><div class="dataline"><span>Plan sequence</span><span id="i-pin"></span></div><div class="timeline" id="i-track" aria-hidden="true"><i></i><i></i><i></i><span id="i-marker"></span><b></b></div><div class="actions"><button id="i-run">Hold to explore</button><button id="i-use" disabled>Use this plan</button></div></div><p class="status" role="status" id="i-status"></p></div>
-<details><summary>Keyboard and trackpad controls</summary><p>Press and hold the trackpad on “Hold to explore”, then release. With a keyboard, focus the same button and hold Space.</p></details></section>
-<footer><span>Fixed examples · <span id="model-label">Luna text samples</span> <button id="fresh" hidden>Regenerate</button><span role="status" id="feedback"></span></span><a href="https://arxiv.org/abs/2502.07629" target="_blank" rel="noopener">Read the paper ↗</a></footer></main>
+<div class="dochead"><h1 id="title-i">Writing on a phone</h1><button class="reset" id="i-reset">Reset</button></div>
+<div class="editor" id="i-plate"><div class="plan"><div class="measure"><span class="cap" id="i-label"></span><span id="i-index"></span></div><h2 id="i-title"></h2><p id="i-detail"></p></div>
+<div class="instruct"><i class="direction" aria-hidden="true">↓</i><p class="hint" id="i-hint"></p></div>
+<div class="plan-controls"><div class="timeline" id="i-track" aria-hidden="true"><i></i><i></i><i></i><span id="i-marker"></span><b></b></div><span id="i-pin"></span></div><div class="actions"><button id="i-run">Hold to explore</button><button id="i-use" disabled>Use this plan</button></div><p class="status" role="status" id="i-status"></p></div>
+<div class="modes"><span>On release</span><div class="switch" role="group" aria-label="Behavior after lifting"><button id="i-keep" aria-pressed="true">Keep moving</button><button id="i-freeze" aria-pressed="false">Freeze on lift</button></div></div>
+<details><summary>Touch, trackpad &amp; keyboard</summary><p>Press and hold “Hold to explore”, then release. With a keyboard, focus the same control and hold Space.</p></details></section>
+<footer><span>Fixed text samples · Luna <button id="fresh" hidden>Regenerate</button><span role="status" id="feedback"></span></span><a href="https://arxiv.org/abs/2502.07629" target="_blank" rel="noopener">TouchLLM paper ↗</a></footer></main>
 <script>"use strict";let sample={"model": "gpt-6-luna", "b": {"friday": ["I can meet Friday after 2 PM or Saturday morning.", "I can meet Friday after 2 PM.", "Friday after 2 PM works."], "saturday": ["I can meet Friday after 2 PM or Saturday morning.", "Saturday morning works for me.", "Saturday morning works."]}, "i": ["A length-setting gesture specifies the change, so the writer types less.", "The writer edits in place, avoiding app switches.", "Proposed changes appear before acceptance, making review easier."]};
 
 "use strict";
@@ -62,40 +89,34 @@ function writeWords(out,str){
   const word=document.createElement("span");word.textContent=token;out.append(word);
  }
 }
-function shiftWords(out,previous){
- const kept=out.querySelector("mark").getBoundingClientRect();
- if(!kept.width)return;
- for(const word of out.children){
-  const at=word.getBoundingClientRect(),ix=previous.findIndex(item=>item.text===word.textContent);
-  const old=ix<0?null:previous.splice(ix,1)[0].rect;
-  word.animate([{transform:old?"translate("+Math.round(old.x-at.x)+"px,"+Math.round(old.y-at.y)+"px)":"translateX(5px)",opacity:old?1:.15},{transform:"none",opacity:1}],{duration:235,easing:"cubic-bezier(.19,.8,.32,1)"});
- }
- for(const {text,rect} of previous){
-  const ghost=document.createElement("span");ghost.textContent=text;ghost.className="receding-word";ghost.setAttribute("aria-hidden","true");
-  Object.assign(ghost.style,{left:rect.x+"px",top:rect.y+"px",font:getComputedStyle(out).font});
-  document.body.append(ghost);
-  const endX=(kept.x-rect.x)*.45;
-  const animation=ghost.animate([{opacity:.46,transform:"none"},{opacity:0,transform:"translateX("+endX+"px) scaleX(.35)"}],{duration:200,fill:"forwards"});
-  animation.onfinish=()=>ghost.remove();animation.oncancel=()=>ghost.remove();
- }
-}
-function traceAnchor(){
- const phone=el("b-plate"),svg=el("b-tether"),mark=el("b-copy").querySelector("mark"),anchor=phone.querySelector(".anchor.bound");
- const visible=Boolean(mark&&anchor&&phone.dataset.chosen==="true"&&phone.offsetWidth);
- svg.style.visibility=visible?"visible":"hidden";if(!visible)return;
- const r=svg.getBoundingClientRect(),a=anchor.getBoundingClientRect(),m=mark.getBoundingClientRect();
- const x=a.left-r.left+4,y=a.bottom-r.top+2,tx=m.left-r.left+4,ty=m.bottom-r.top+3;
- svg.firstElementChild.setAttribute("d","M"+x+" "+(y-3)+" v3 H13 Q9 "+y+" 9 "+(y+4)+" V"+(ty-4)+" Q9 "+ty+" 13 "+ty+" H"+tx+" v-3");
-}
 
-let frame=0;
-function redraw(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;traceAnchor()})}
-if(window.ResizeObserver)new ResizeObserver(redraw).observe(el("b-plate"));
-window.addEventListener("resize",redraw);window.addEventListener("hashchange",redraw);
+const source=el("b-pad");
+for(const part of source.querySelectorAll("[data-words]")){
+ const phrase=part.textContent;part.replaceChildren();writeWords(part,phrase);
+}
+function paintOmissions(line){
+ const words=line.toLowerCase().match(/[a-z0-9]+/g)||[];
+ for(const fragment of source.querySelectorAll("[data-words] span,[data-anchor]")){
+  const phrase=fragment.textContent.toLowerCase().match(/[a-z0-9]+/g)||[];
+  fragment.dataset.dropped=String(!phrase.every(w=>words.includes(w)));
+ }
+}
+function traceContacts(){
+ const trace=el("gesture-trace"),points=Array.from(b.contacts.values());
+ trace.hidden=!points.length;
+ if(!points.length){trace.setAttribute("hidden","");return}
+ trace.removeAttribute("hidden");
+ const bounds=trace.getBoundingClientRect(),first=points[0],second=points[1]||first;
+ const x1=(points.length===1?b.startX:first.x)-bounds.left,y1=(points.length===1?first.originY:first.y)-bounds.top;
+ const x2=second.x-bounds.left,y2=second.y-bounds.top;
+ const [line,origin,tip]=trace.children;
+ line.setAttribute("x1",x1);line.setAttribute("y1",y1);line.setAttribute("x2",x2);line.setAttribute("y2",y2);
+ origin.setAttribute("cx",x1);origin.setAttribute("cy",y1);tip.setAttribute("cx",x2);tip.setAttribute("cy",y2);
+}
 const contactDots=new Map();
 function clearDot(id){const dot=contactDots.get(id);if(dot){dot.remove();contactDots.delete(id)}}
 document.addEventListener("pointerdown",e=>{
- if(e.button!==0||!e.target.closest("#b-pad,#h-seed,#i-run,#paper-pad"))return;
+ if(e.button!==0||!e.target.closest("#h-seed,#i-run,#paper-pad"))return;
  clearDot(e.pointerId);const dot=document.createElement("span");
  dot.setAttribute("aria-hidden","true");dot.className="contact";dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px";
  document.body.appendChild(dot);contactDots.set(e.pointerId,dot);
@@ -121,7 +142,7 @@ if(location.origin==="http://127.0.0.1:6077"){
   finally{fresh.disabled=false}
  };
 }
-redraw();
+
 
 const b={mode:"hold",anchor:"",level:0,holding:false,key:false,contacts:new Map(),first:null,startSpan:null,startX:0,startLevel:0};
 const anchors=[...document.querySelectorAll("[data-anchor]")];
@@ -130,9 +151,9 @@ function bPaint() {
  const lock=b.mode==="lock";
  pressed("b-hold",!lock); pressed("b-lock",lock);
 
- const hint=lock ? "Choose a time. Pinch inward over the message or move the slider to shorten it." : (coarse.matches?"Hold a time on the screen. Bring a second finger toward it to shorten the message.":"Click and hold a time, then drag left to shorten the message. Release to read.");
+ const hint=lock ? "Tap a time to keep it. Then pinch inward or use the slider." : (coarse.matches?"Hold a blue time and slide left. Or keep it still and pinch with a second finger.":"Press a blue time and drag left to shorten. Drag right to bring words back.");
  note("b-hint",hint);
- note("b-help",lock?"Trackpad: click a time, place the pointer over the message and pinch inward. Keyboard: choose a time with Enter, then use the Shorten slider.":"Trackpad: click and hold a time, then drag left. Touchscreen: hold a time and move a second finger toward it. Keyboard: hold Space on a time and use the left and right arrows.");
+ note("b-help",lock?"Trackpad: click a time, place the pointer over the message and pinch inward. Keyboard: choose a time with Enter, then use the Shorten slider.":"On a touchscreen, hold a time and move a second finger toward it anywhere in the note, or slide the first finger left. On a trackpad, press and drag left. With a keyboard, hold Space on a time and use the arrow keys.");
  el("b-slider-wrap").hidden=!lock; el("b-slider").disabled=!b.anchor; el("b-slider").value=b.level;
  const levels=["Original","Light edit","Shorter","Shortest"];
  note("b-level",levels[b.level]); el("b-slider").setAttribute("aria-valuetext",levels[b.level]);
@@ -144,13 +165,14 @@ function bPaint() {
  const candidate=b.level?sample.b[key][b.level-1]:original;
  const out=el("b-copy");
  const count=candidate.split(/\s+/).length;
- note("b-count",b.anchor?count+" words":"");
- note("b-output-label","Rewrite");
+ note("b-count",b.anchor?original.split(" ").length+" → "+count+" words":"");
+ note("b-output-label","Shortened message");
  el("b-pad").dataset.held=String(b.holding);
  el("b-plate").dataset.chosen=String(Boolean(b.anchor));
+ el("b-plate").dataset.compressed=String(b.level>0);
  if(out.dataset.phrase===b.anchor && out.dataset.line===candidate)return;
+ paintOmissions(candidate);
  const animate=out.dataset.phrase===b.anchor&&out.dataset.line&&b.anchor&&!reduceMotion.matches&&out.animate;
- const previous=animate?[...out.children].map(n=>({text:n.textContent,rect:n.getBoundingClientRect()})):[];
  out.dataset.phrase=b.anchor; out.dataset.line=candidate;
  out.replaceChildren();
  const ix=b.anchor?candidate.toLowerCase().indexOf(b.anchor.toLowerCase()):-1;
@@ -158,13 +180,12 @@ function bPaint() {
  else {
    const mark=document.createElement("mark"); mark.textContent=candidate.slice(ix,ix+b.anchor.length);
    writeWords(out,candidate.slice(0,ix));out.append(mark);writeWords(out,candidate.slice(ix+b.anchor.length));
-   if(previous.length) shiftWords(out,previous);
+   if(animate && b.level)out.animate([{opacity:.6,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:140,easing:"ease-out"});
  }
- redraw();
 
 }
 function bStop() {
- b.contacts.clear(); b.holding=false; b.key=false; b.first=null; b.startSpan=null;
+ b.contacts.clear(); traceContacts(); b.holding=false; b.key=false; b.first=null; b.startSpan=null;
 }
 function bReset(mode=b.mode) {
  bStop(); b.mode=mode; b.level=0; b.anchor=""; bPaint(); paperReset();
@@ -174,37 +195,205 @@ function bChoose(phrase) {
  b.anchor=phrase;
 }
 function bLevel(n) { if(b.anchor) { b.level=clamp(Math.round(n),0,3); bPaint() } }
-function bDistance() {
- const [one,two]=b.contacts.values(); return Math.hypot(one.x-two.x,one.y-two.y);
+// This editor accepts a sustained anchor + pinch and a one-finger horizontal drag.
+// Native touch listeners take ownership only after a valid contact begins.
+const meetingEditor = el("b-plate");
+const acceptsNativeTouch = "ontouchstart" in window || (navigator.maxTouchPoints > 0 && typeof TouchEvent !== "undefined");
+let originalGestureLevel = 0;
+let lastTouchMethod = "";
+
+function showTouchMethod() {
+ const tag = lastTouchMethod === "single-drag" ? "One-finger drag"
+   : lastTouchMethod === "anchored-pinch" ? "Two-finger pinch" : "";
+ meetingEditor.dataset.touchMethod = b.anchor ? lastTouchMethod : "";
+ if (tag && b.anchor) note("b-status", el("b-status").textContent.split(" · One-finger drag")[0].split(" · Two-finger pinch")[0] + " · " + tag);
 }
-pad.addEventListener("pointerdown",e=>{
- if(e.button!==0||b.key||b.contacts.size>=2) return;
- const button=e.target.closest("[data-anchor]");
- if(!b.contacts.size) {
-  if(b.mode==="hold"&&!button) return;
-  if(button) bChoose(button.dataset.anchor);
-  if(!b.anchor) return;
-  b.first=e.pointerId; b.startX=e.clientX; b.startLevel=b.level;
-  b.holding=b.mode==="hold"; bPaint();
- } else if(e.pointerType!=="touch") return;
- b.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY}); pad.setPointerCapture(e.pointerId);
- if(b.contacts.size===2) { b.startSpan=bDistance(); b.startLevel=b.level }
-});
-pad.addEventListener("pointermove",e=>{
- if(!b.contacts.has(e.pointerId)) return;
- b.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(b.contacts.size===2&&b.startSpan!==null) bLevel(b.startLevel+(b.startSpan-bDistance())/24);
- else if(b.mode==="hold"&&e.pointerType!=="touch") bLevel(b.startLevel+(b.startX-e.clientX)/27);
-});
-function bEnd(e) {
- if(!b.contacts.has(e.pointerId)) return;
- if(e.type==="lostpointercapture"&&e.target!==pad) return;
- if(e.type==="pointercancel") b.level=b.startLevel;
- if(b.mode==="hold"&&e.pointerId===b.first) bStop();
- else { b.contacts.delete(e.pointerId); b.startSpan=null; if(!b.contacts.size) bStop() }
- bPaint();
+function distanceBetweenContacts() {
+ const [a, c] = b.contacts.values();
+ return Math.hypot(a.x-c.x, a.y-c.y);
 }
-for(const ev of ["pointerup","pointercancel","lostpointercapture"]) pad.addEventListener(ev,bEnd);
+function beginContact(id, target, x, y, touch) {
+ if (!target || !meetingEditor.contains(target) || b.key || b.contacts.has(id) || b.contacts.size >= 2) return false;
+ if (!b.contacts.size) {
+  const anchor = target.closest("[data-anchor]");
+  // A locked pair can start in either the original or the rewrite. Leave fields and buttons usable.
+  if (target.closest("input,button,a,select,summary") && !anchor) return false;
+  if (b.mode === "hold" && !anchor) return false;
+  if (anchor) bChoose(anchor.dataset.anchor);
+  if (!b.anchor) return false;
+  originalGestureLevel = b.level;
+  lastTouchMethod = "";
+  b.first = id;
+  b.startX = x;
+  b.startLevel = b.level;
+  b.holding = b.mode === "hold";
+ } else if (!touch) return false;
+ b.contacts.set(id, {x, y, originY:y, touch});
+ if (b.contacts.size === 2) {
+  b.startLevel = b.level;
+  b.startSpan = distanceBetweenContacts();
+  lastTouchMethod = "anchored-pinch";
+ }
+ bPaint(); showTouchMethod(); traceContacts();
+ return true;
+}
+function moveContacts(points) {
+ let handled = false;
+ for (const {id,x,y} of points) {
+  const p = b.contacts.get(id);
+  if (!p) continue;
+  p.x = x; p.y = y; handled = true;
+ }
+ if (!handled) return false;
+ let next = b.level;
+ if (b.contacts.size === 2 && b.startSpan !== null) {
+  next = b.startLevel + (b.startSpan - distanceBetweenContacts()) / 24;
+ } else if (b.mode === "hold") {
+  const first = b.contacts.get(b.first);
+  if (first) {
+   const delta = b.startX - first.x;
+   if (first.touch && Math.abs(delta) >= 12) lastTouchMethod = "single-drag";
+   next = b.startLevel + delta / 27;
+  }
+ }
+ if (clamp(Math.round(next),0,3) !== b.level) bLevel(next);
+ showTouchMethod(); traceContacts();
+ return true;
+}
+function finishContact(id, cancelled) {
+ if (!b.contacts.has(id)) return false;
+ const endsHold = b.mode === "hold" && id === b.first;
+ b.contacts.delete(id);
+ if (cancelled || endsHold || !b.contacts.size) {
+  if (cancelled) b.level = originalGestureLevel;
+  bStop();
+ } else {
+  // Rebase when the other finger remains, so lifting itself cannot change the result.
+  const [remaining, point] = b.contacts.entries().next().value;
+  b.first = remaining; b.startSpan = null; b.startX = point.x; b.startLevel = b.level;
+ }
+ bPaint(); showTouchMethod(); traceContacts();
+ return true;
+}
+
+// A Touch stays bound to its original target. A generated word can disappear
+// during a rewrite, so listen on that target as well as on the document while tracking it.
+function bindContactTouches(surface, start, move, finish) {
+ const active = new Map();
+ const watched = new Set();
+ const seen = new WeakSet();
+ const options = {capture:true, passive:false};
+ function watch(node) {
+  if (watched.has(node)) return;
+  watched.add(node);
+  for (const type of ["touchmove","touchend","touchcancel"]) node.addEventListener(type, track, options);
+ }
+ function clear() {
+  for (const node of watched) {
+   for (const type of ["touchmove","touchend","touchcancel"]) node.removeEventListener(type, track, true);
+  }
+  watched.clear(); active.clear();
+ }
+ function abort() {
+  for (const id of active.keys()) finish(id,true);
+  clear();
+ }
+ function track(event) {
+  if (seen.has(event)) return;
+  seen.add(event);
+  const changed = Array.from(event.changedTouches).filter(t => active.has(t.identifier));
+  if (!changed.length) return;
+  if (event.type === "touchmove") {
+   const taken = move(changed.map(t=>({id:t.identifier,x:t.clientX,y:t.clientY})));
+   if (taken && event.cancelable) event.preventDefault();
+  } else {
+   let taken = false;
+   for (const t of changed) {
+    taken = finish(t.identifier,event.type === "touchcancel") || taken;
+    active.delete(t.identifier);
+   }
+   if (taken && event.cancelable) event.preventDefault();
+   if (!active.size) clear();
+  }
+ }
+ surface.addEventListener("touchstart",event=>{
+  let taken = false;
+  for (const t of event.changedTouches) {
+   if (active.has(t.identifier) || !start(t.identifier,t.target,t.clientX,t.clientY,true)) continue;
+   active.set(t.identifier,t.target); watch(document); watch(t.target); taken = true;
+  }
+  if (taken && event.cancelable) event.preventDefault();
+ },{passive:false});
+ window.addEventListener("blur",abort);
+ window.addEventListener("hashchange",abort);
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)abort()});
+}
+bindContactTouches(meetingEditor,beginContact,moveContacts,finishContact);
+for (const id of ["b-hold","b-lock","b-reset"]) el(id).addEventListener("click",()=>{
+ lastTouchMethod=""; delete meetingEditor.dataset.touchMethod;
+});
+
+meetingEditor.addEventListener("pointerdown",e=>{
+ const touch = e.pointerType === "touch";
+ if ((touch && acceptsNativeTouch) || e.button !== 0) return;
+ if (!beginContact(e.pointerId,e.target,e.clientX,e.clientY,touch)) return;
+ try { meetingEditor.setPointerCapture(e.pointerId) } catch { /* window listeners also follow the drag */ }
+});
+window.addEventListener("pointermove",e=>{
+ if (e.pointerType === "touch" && acceptsNativeTouch) return;
+ moveContacts([{id:e.pointerId,x:e.clientX,y:e.clientY}]);
+});
+for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+ window.addEventListener(type,e=>{
+  if (e.pointerType === "touch" && acceptsNativeTouch) return;
+  if (type === "lostpointercapture" && e.target !== meetingEditor) return;
+  finishContact(e.pointerId,type === "pointercancel");
+ });
+}
+window.addEventListener("blur",()=>{
+ if (b.contacts.size) finishContact(b.first,true);
+});
+// iOS also emits platform gesture events during direct multi-touch. Its UA zoom
+// must not compete with the active editor gesture. Trackpads have no touch contacts.
+for (const type of ["gesturestart","gesturechange","gestureend","contextmenu"]) {
+ meetingEditor.addEventListener(type,e=>{
+  if (Array.from(b.contacts.values()).some(p=>p.touch) && e.cancelable) e.preventDefault();
+ },{capture:true,passive:false});
+}
+
+// Older mobile WebKit exposes Touch Events without Pointer Events.
+// Install these after the other two studies and the reference control have initialized.
+if (!window.PointerEvent) queueMicrotask(()=>{
+ bindContactTouches(seed,(id,_target,x)=>{
+  if (h.mode!=="drag" || h.pointer!==null) return false;
+  h.pointer=id; h.start=h.level; h.x=x; h.during=true; hPaint(); return true;
+ },points=>{
+  const p=points.find(p=>p.id===h.pointer); if(!p)return false;
+  hLevel(h.start+(p.x-h.x)/38); return true;
+ },(id,cancelled)=>{
+  if(id!==h.pointer)return false;
+  if(cancelled)h.level=h.start;
+  h.pointer=null;h.during=false;hPaint();return true;
+ });
+ bindContactTouches(run,id=>{
+  if(i.contact!==null)return false;iHold(id);return true;
+ },()=>true,id=>{if(i.contact!==id)return false;iLift(id);return true});
+ bindContactTouches(paperPad,(id,_target,x,y)=>{
+  if(paper.contacts.size>=2||!paper.tokens.length)return false;
+  paper.contacts.set(id,{x,y});
+  if(paper.contacts.size===2){paper.startGap=paperGap();paper.startCount=paper.count;paperPaint()}
+  return true;
+ },points=>{
+  for(const {id,x,y} of points)if(paper.contacts.has(id))paper.contacts.set(id,{x,y});
+  if(paper.contacts.size===2){paper.count=clamp(paper.startCount+Math.round((paper.startGap-paperGap())/14),0,paper.tokens.length);paperPaint()}
+  return true;
+ },(id,cancelled)=>{
+  if(!paper.contacts.has(id))return false;
+  if(cancelled&&paper.contacts.size===2)paper.count=paper.startCount;
+  paper.contacts.delete(id);paperPaint();return true;
+ });
+});
+
 for(const button of anchors) {
  button.addEventListener("click",()=>{ if(b.mode==="lock") { bChoose(button.dataset.anchor); bPaint() } });
  button.addEventListener("keydown",e=>{

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
+<meta name="description" content="Three hands-on studies of touch and language on a small screen."><title>Touch studies · IFT6077</title><style>*{box-sizing:border-box}
+:root{--paper:#f6f4ec;--sheet:#faf9f4;--ink:#212321;--muted:#5f615c;--rule:#cac9c1;--serif:"Baskerville","Baskerville Old Face","Iowan Old Style",Georgia,serif;--sans:"Helvetica Neue","Arial",sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;--accent:#263fbb;--field:#384fbf;--tint:#e0e6fb}
+body[data-study=h]{--accent:#195943;--field:#397c62;--tint:#d8ebe0}
+body[data-study=i]{--accent:#993d24;--field:#cb694d;--tint:#f5dccc}
+button,input,summary,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,summary{cursor:pointer}button{color:inherit}button:disabled{cursor:default}
+a{color:inherit}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,li:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mast,main,footer{max-width:1540px;margin:auto;padding-inline:clamp(24px,5vw,86px)}
+.mast{height:87px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
+.mast:after,footer:before{content:"";position:absolute;height:1px;background:var(--rule);left:clamp(24px,5vw,86px);right:clamp(24px,5vw,86px);bottom:0}
+.wordmark{display:flex;align-items:center;gap:12px;font-weight:650;letter-spacing:-.065em;font-size:26px;text-decoration:none}
+.iconprint{display:block;width:24px;height:29px;border-radius:52% 45% 45% 46%;transform:rotate(28deg);background:repeating-radial-gradient(ellipse at 50% 64%,#242622 0 1.1px,transparent 1.7px 3.3px)}
+nav{display:flex;gap:clamp(10px,2.3vw,38px);height:100%;align-items:stretch}nav a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;position:relative;color:var(--muted);padding:0 3px}
+nav i,.eyebrow b{font:normal 11px var(--mono);display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid #a7a9a2;border-radius:50%}
+nav a[aria-current]{color:var(--ink)}nav a[aria-current] i{background:var(--accent);border-color:var(--accent);color:white}nav a[aria-current]:after{content:"";position:absolute;height:3px;background:var(--accent);left:0;right:0;bottom:0}
+.study{display:grid;grid-template-columns:minmax(228px,.70fr) minmax(0,1.3fr);grid-template-rows:auto 1fr;grid-template-areas:"intro stage" "directions stage";gap:0 clamp(36px,5.6vw,95px);margin-block:clamp(24px,4.5vh,60px);min-width:0}
+.intro{grid-area:intro;align-self:end;padding-top:clamp(15px,5vh,63px)}
+.eyebrow,.data-line,.number,.status,footer,.phonehead{font-family:var(--mono)}.eyebrow{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.3;color:var(--muted)}
+.eyebrow b{background:var(--accent);border:0;color:white;width:22px;height:22px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(76px,7.5vw,120px);line-height:.84;letter-spacing:-.066em;margin:clamp(23px,4vh,47px) 0 24px}
+h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--accent);letter-spacing:-.085em}
+.question{font:normal clamp(19px,1.6vw,26px)/1.32 var(--serif);max-width:29ch;margin:0;letter-spacing:-.012em}
+.directions{grid-area:directions;align-self:start;padding:clamp(27px,4.8vh,60px) 0 18px;max-width:365px}
+.switch{display:flex;width:max-content;max-width:100%;border-bottom:1px solid var(--rule);gap:19px}
+.switch button{appearance:none;background:transparent;border:0;border-radius:0;padding:8px 0 10px;position:relative;color:var(--muted);line-height:1.25;font-size:14px}
+.switch button[aria-pressed=true]{color:var(--accent);font-weight:650}.switch button[aria-pressed=true]:after{content:"";height:2px;background:var(--accent);position:absolute;bottom:-1px;left:0;right:0}
+.hint{font-size:15px;line-height:1.5;margin:13px 0 24px;max-width:34ch}
+details{margin-top:10px;font-size:13px}summary{display:flex;align-items:center;width:fit-content;gap:.55em;min-height:27px;line-height:1.3;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:"+";font:15px var(--mono);color:var(--accent)}details[open]>summary:before{content:"−"}.key-help{color:var(--muted);font-size:12px}.key-help p,.drawer>p{line-height:1.55;margin:7px 0}
+.drawer{margin:10px 0 14px;padding-left:12px;border-left:2px solid var(--accent)}.paper-pad{padding:12px 2px;font:22px/1.3 var(--serif);touch-action:none;user-select:none;-webkit-user-select:none}.removed{background:#ffd8d5;color:#8a2127;text-decoration:line-through}
+.row,.stepper,.i-controls{display:flex;align-items:center;gap:10px}.action,.use-plan,.live{border:1px solid var(--rule);background:none;padding:7px 10px;font-size:12px}.action:disabled,.use-plan:disabled{opacity:.48}
+.stage{isolation:isolate;position:relative;grid-area:stage;display:grid;place-items:center;min-height:clamp(510px,70vh,712px);background:var(--field);overflow:hidden;padding:38px 18px}
+.ink{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.phone{width:clamp(295px,24vw,363px);border:2px solid #1b211f;border-radius:38px;padding:5px;background:#343935;box-shadow:0 2px 1px #fff5 inset,2px 5px 0 #101b2330,10px 20px 21px #0c17252b,23px 33px 49px #11192a24;z-index:1}
+.glass{background:var(--sheet);border-radius:30px;min-height:clamp(425px,52vh,535px);display:flex;flex-direction:column;overflow:hidden;position:relative;border:1px solid #161b18}
+.phonehead{margin:0 21px 0;min-height:50px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cccfc4;text-transform:uppercase;letter-spacing:.09em;font-size:10px;font-weight:600}
+.reset{font-family:Arial,sans-serif;font-size:24px;line-height:1;min-width:37px;min-height:38px;background:transparent;border:0;color:#535850;padding:2px}
+.passage{padding:24px 20px 21px;touch-action:none;-webkit-user-select:none;user-select:none;position:relative;flex:1}.source{font:normal clamp(28px,2.18vw,35px)/1.22 var(--serif);letter-spacing:-.038em;margin:0}
+.anchor{font:inherit;letter-spacing:inherit;color:var(--accent);padding:0 1px 2px;margin:0;white-space:nowrap;border:0;background:linear-gradient(var(--accent),var(--accent)) 0 calc(100% - 2px)/100% 1px no-repeat;cursor:grab;border-radius:0;touch-action:none;transition:background-color .15s}
+.anchor:hover,.anchor:focus-visible{background-color:var(--tint)}.anchor.bound{background-color:var(--tint);box-shadow:0 2px var(--accent)}.passage[data-held=true] .bound{color:var(--sheet);background:var(--accent);cursor:grabbing}
+.rewrite,.readout{margin:0 21px;border-top:1px solid #c4c9c0;padding:15px 0 16px}.rewrite{min-height:122px}
+.data-line{font-size:10px;text-transform:uppercase;line-height:1.4;letter-spacing:.095em;display:flex;align-items:center;justify-content:space-between;gap:9px}.data-line span:last-child{letter-spacing:0;color:var(--muted)}
+.copy,.placeholder{font:normal clamp(18px,1.48vw,23px)/1.23 var(--serif);letter-spacing:-.025em;min-height:2.5em;margin:12px 0 13px}
+.placeholder{font-style:italic;color:#62695f}.phone[data-chosen=false] .copy,.phone[data-chosen=true] .placeholder{display:none}.copy mark{color:var(--accent);background:transparent;box-shadow:inset 0 -.32em var(--tint)}
+.word-bars{display:flex;align-items:center;gap:3px;height:9px;overflow:hidden}.word-bars i{display:block;height:4px;background:var(--accent);width:var(--w);opacity:.75;transition:width .22s,opacity .2s}.word-bars i.off{width:0;opacity:0}
+.slider{display:flex;gap:8px;align-items:center;margin:9px 0 1px;font-size:12px}.slider input{min-width:45px;flex:1;accent-color:var(--accent);height:25px}
+.status{font-size:10px;line-height:1.4;letter-spacing:-.014em;background:#efeee5;border-top:1px solid #d7d9cc;padding:12px 21px;margin:0;min-height:40px;color:#474e44}
+.match-doc{flex:1;display:grid;align-items:center;padding:12px 17px 10px 21px}.sentences{padding:0;margin:0;list-style:none;position:relative}
+.sentences li{display:grid;grid-template-columns:20px 1fr 10px;align-items:baseline;column-gap:6px;position:relative;padding:9px 0;font:normal clamp(19px,1.54vw,25px)/1.2 var(--serif);letter-spacing:-.027em;color:#676a62}
+.sentences li.chosen{color:#183f2d}.number{font-size:9px;line-height:1;letter-spacing:0;position:relative;z-index:1;text-align:center}.chosen .number{color:var(--accent);font-weight:700}
+.line-text{display:inline;background:transparent}.chosen .line-text{background:var(--tint);box-shadow:3px 0 var(--tint),-3px 0 var(--tint);transition:background .15s}
+.tick{font:10px var(--sans);color:var(--accent)}#h-seed{touch-action:none;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.match-map{display:flex;gap:7px;margin-top:14px;position:relative}.match-map i{height:6px;flex:1;background:#d8dcd2}.match-map i:first-child,[data-level="1"] .match-map i:last-child,[data-level="2"] .match-map i{background:var(--accent)}
+#h-plate:is([data-level="1"],[data-level="2"]) .sentences:before{content:"";position:absolute;left:-5px;top:12%;height:70%;border:1.5px solid var(--accent);border-right:0;width:6px;border-radius:3px 0 0 3px}
+.stepper{margin-top:12px}.plan{padding:24px 21px 12px;flex:1}.plan h2{font:italic normal clamp(35px,3vw,47px)/1 var(--serif);letter-spacing:-.05em;color:var(--accent);margin:21px 0 12px}.plan>p{margin:0;font:19px/1.34 var(--serif)}
+.timeline{display:flex;justify-content:space-between;position:relative;margin:6px 5px 23px}.timeline:before{content:"";position:absolute;top:4px;left:0;right:0;height:1px;background:#bba99c}
+.timeline i{width:9px;height:9px;background:var(--sheet);border:1px solid var(--accent);border-radius:50%;position:relative}
+.timeline b{position:absolute;top:0;left:calc(var(--index)*(100% - 9px)/2);width:9px;height:9px;background:var(--accent);border-radius:50%;transition:left .19s ease;outline:3px solid var(--tint);outline-offset:2px}
+.hold-button{color:#fff;background:var(--accent);border:0;padding:12px 12px;font:600 13px var(--sans);touch-action:none;-webkit-user-select:none;user-select:none}
+.hold-button:before{content:"";display:inline-block;border:1px solid currentColor;border-radius:50%;width:8px;height:8px;margin-right:7px}.hold-button[aria-pressed=true]:before{background:white}.use-plan{border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+footer{position:relative;padding-block:16px 20px;display:flex;align-items:center;gap:20px;justify-content:space-between;color:var(--muted);font-size:10px;line-height:1.4}footer:before{bottom:auto;top:0}footer a{text-underline-offset:3px;text-decoration-thickness:1px}.slash{margin:0 7px;color:#aaa}.live{padding:3px;margin-left:4px;border:0;text-decoration:underline;text-underline-offset:3px;font:inherit}.credits{display:inline-flex;align-items:center;gap:3px}#feedback:empty{display:none}
+.contact{pointer-events:none;position:fixed;z-index:6;width:40px;height:40px;border:1.5px solid currentColor;border-radius:50%;background:radial-gradient(circle,currentColor 0 2px,transparent 3px);color:var(--accent);box-shadow:0 0 0 6px #ffffff5c;transform:translate(-50%,-50%);transition:opacity .15s}
+.tether{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);opacity:.64;pointer-events:none;z-index:1;visibility:hidden}.copy span,.copy mark{display:inline-block}.receding-word{position:fixed;color:var(--muted);pointer-events:none;z-index:5;transform-origin:left}
+.sequence{margin-bottom:13px}#i-marker{display:none;position:absolute;left:calc(var(--release,0)*(100% - 9px)/2 + 3px);top:-4px;height:16px;border-left:2px dashed var(--accent)}
+#i-plate:is([data-stage="moving"],[data-stage="paused"],[data-stage="used"]) #i-marker{display:block}#i-plate:is([data-stage="idle"],[data-stage="held"]) #i-pin{visibility:hidden}
+@media(min-width:901px){.phone{width:clamp(310px,27vw,396px)}.glass{min-height:clamp(443px,54vh,546px)}.source{font-size:clamp(30px,2.5vw,38px)}.copy,.placeholder{font-size:clamp(21px,1.7vw,27px)}.status,.data-line,.phonehead{font-size:11px}.rewrite{min-height:143px}.sentences li{font-size:clamp(22px,1.76vw,28px)}}
+@media(min-width:1600px){.stage{min-height:700px}}
+@media(max-width:900px) and (min-width:701px){.study{grid-template-columns:minmax(205px,.76fr) minmax(0,1.24fr);column-gap:24px}.stage{min-height:545px;padding:25px 12px}.phone{width:min(300px,96%)}.source{font-size:27px}.mast,main,footer{padding-inline:26px}.mast:after,footer:before{left:26px;right:26px}h1{font-size:76px}.question{font-size:21px}}
+@media(max-width:700px){.mast,main,footer{padding-inline:18px}.mast{height:62px;gap:8px}.mast:after,footer:before{left:18px;right:18px}.wordmark{gap:6px;font-size:20px}.iconprint{width:17px;height:21px}nav{gap:12px}nav a{font-size:13px;gap:4px;padding:0}nav i{width:17px;height:17px;font-size:9px}.study{display:flex;flex-direction:column;gap:0;margin:18px 0 17px}.intro{align-self:stretch;padding:0}.eyebrow{font-size:10px;gap:6px}.eyebrow b{height:17px;width:17px;font-size:9px}h1{font-size:clamp(42px,10.5vw,62px);margin:12px 0 8px;line-height:.95}h1 br{display:none}h1 br:after{content:" "}h1 em{margin-left:.18em}.question{font:16px/1.22 var(--serif);max-width:45ch}.directions{display:contents}.switch{order:1;gap:17px;margin-top:12px}.switch button{font-size:13px;padding:8px 0 7px}.hint{order:2;max-width:none;margin:8px 0 12px;font-size:12.5px;line-height:1.35}.stage{order:3;min-height:0;padding:13px 14px;background:var(--field)}.phone{width:100%;max-width:440px;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}.glass{min-height:0;border:0;border-radius:0}.phonehead{min-height:36px;margin-inline:15px}.reset{min-height:34px;font-size:21px}.passage{padding:16px 15px 14px;min-height:132px}.source{font-size:28px;line-height:1.16}.rewrite,.readout{margin-inline:15px;padding-block:11px;min-height:0}.copy,.placeholder{min-height:1.15em;font-size:18px;margin:8px 0}.status{padding:8px 15px;min-height:31px;font-size:9px}.match-doc{padding:10px 14px 10px 17px}.sentences li{font-size:21px;padding:7px 0}.plan{padding:16px 15px;min-height:132px}.plan h2{font-size:33px;margin:12px 0 8px}.plan>p{font-size:17px}.timeline{margin:5px 4px 16px}.paper-example{order:4}.key-help{order:5;margin-top:3px}details{margin-top:11px}footer{font-size:9px;flex-wrap:wrap;column-gap:10px;row-gap:5px;padding-block:12px}.slash{margin:0 2px}.ink{opacity:.6}}
+@media(max-width:365px){.mast,main,footer{padding-inline:12px}.mast:after,footer:before{left:12px;right:12px}nav{gap:8px}.wordmark{font-size:18px}.stage{padding:8px}.source{font-size:26px}.credits{order:3}.question{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style></head>
+<body data-study="b"><header class="mast"><a class="wordmark" href="#b"><span aria-hidden="true" class="iconprint"></span>Touch studies</a>
+<nav aria-label="Experiments"><a id="nav-b" href="#b"><i>B</i> Hold</a><a id="nav-h" href="#h"><i>H</i> Select</a><a id="nav-i" href="#i"><i>I</i> Lift</a></nav></header>
+<main>
+<section id="panel-b" class="study" aria-labelledby="title-b">
+<div class="intro"><div class="eyebrow"><b>B</b> Anchored compression</div>
+<h1 id="title-b">Hold that<br><em>detail.</em></h1>
+<p class="question">Can your thumb tell a rewrite which detail has to stay?</p></div>
+<div class="directions"><div class="switch" role="group" aria-label="Protection gesture"><button id="b-hold" aria-pressed="true">Hold + move</button><button id="b-lock" aria-pressed="false">Tap to lock</button></div>
+<p class="hint" id="b-hint"></p>
+<details class="paper-example" id="paper-example"><summary>Try the paper’s pinch-to-shorten</summary>
+<div class="drawer"><p>Pinch inward or move the slider. This version marks words for deletion from the end of the note.</p>
+<div class="paper-pad" id="paper-pad" aria-label="Paper-style end-anchored deletion preview"></div>
+<div class="slider"><label for="paper-range">Remove words</label><input type="range" min="0" value="0" step="1" id="paper-range"><span id="paper-count"></span></div>
+<div class="row"><button id="paper-apply" class="action">Remove marked words</button><button id="paper-restore" class="action">Restore</button></div>
+<p role="status" id="paper-status"></p></div></details>
+<details class="key-help"><summary>Keyboard &amp; touch controls</summary><p id="b-help"></p></details></div>
+<div class="stage b-stage"><canvas class="ink" aria-hidden="true"></canvas><div id="b-plate" class="phone">
+<div class="glass"><svg id="b-tether" class="tether" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.25"/></svg><div class="phonehead"><span>Meeting note</span><button class="reset" id="b-reset" aria-label="Reset B" title="Reset">↺</button></div>
+<div class="passage" id="b-pad"><p class="source">I can meet on <button class="anchor" data-anchor="Friday after 2 PM">Friday after 2 PM</button>. <button class="anchor" data-anchor="Saturday morning">Saturday morning</button> also works.</p></div>
+<div class="rewrite"><div class="data-line"><span id="b-output-label">Original length</span><span id="b-count"></span></div>
+<p class="copy" id="b-copy"></p><p class="placeholder">Which time would you keep?</p><div class="word-bars" id="b-bars" aria-hidden="true"></div>
+<div class="slider" id="b-slider-wrap" hidden><label for="b-slider">Shorten</label><input type="range" id="b-slider" min="0" max="3" step="1" value="0"><span class="sr" id="b-level"></span></div></div>
+<p class="status" id="b-status" role="status"></p></div></div></div>
+</section>
+<section id="panel-h" class="study" aria-labelledby="title-h" hidden>
+<div class="intro"><div class="eyebrow"><b>H</b> Semantic selection</div><h1 id="title-h">Bridge<br><em>the gap.</em></h1><p class="question">Can one drag select both findings from <em>our</em> study and skip the one about earlier work?</p></div>
+<div class="directions"><div class="switch" role="group" aria-label="Selection gesture"><button id="h-drag" aria-pressed="true">Drag</button><button id="h-step" aria-pressed="false">Step controls</button></div><p class="hint" id="h-hint"></p>
+<details class="key-help"><summary>Keyboard &amp; touch controls</summary><p>Drag from the first sentence. With a keyboard, focus it and use the left and right arrows. The step controls follow the same order.</p></details></div>
+<div class="stage h-stage"><canvas class="ink" aria-hidden="true"></canvas><div class="phone" id="h-plate"><div class="glass"><div class="phonehead"><span>Study findings</span><button class="reset" id="h-reset" aria-label="Reset H" title="Reset">↺</button></div>
+<div class="match-doc"><ol class="sentences" aria-label="Document sentences">
+<li tabindex="0" id="h-seed" aria-label="Sentence 01. Our participants finished their edits sooner. Drag or use arrow keys to change the selection."><span class="number">01</span><span class="line-text">Our participants finished their edits sooner.</span><span class="tick" aria-hidden="true"></span></li>
+<li><span class="number">02</span><span class="line-text">Earlier studies also found faster edits.</span><span class="tick" aria-hidden="true"></span></li>
+<li><span class="number">03</span><span class="line-text">In our study, revisions took less time.</span><span class="tick" aria-hidden="true"></span></li></ol></div>
+<div class="readout"><div class="data-line"><span>Selection</span><span id="h-count"></span></div><div class="match-map" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="h-stepper" class="stepper" hidden><button class="action" id="h-minus" aria-label="Narrow selection">− Narrow</button><button class="action" id="h-plus" aria-label="Widen selection">+ Widen</button></div></div>
+<p class="status" role="status" id="h-status"></p></div></div></div></section>
+<section id="panel-i" class="study" aria-labelledby="title-i" hidden>
+<div class="intro"><div class="eyebrow"><b>I</b> Plan preview</div><h1 id="title-i">Lift to<br><em>read.</em></h1><p class="question">When you lift your finger to read an idea, should the next one wait?</p></div>
+<div class="directions"><div class="switch" role="group" aria-label="Behavior after lifting"><button id="i-keep" aria-pressed="true">Keep moving</button><button id="i-freeze" aria-pressed="false">Freeze on lift</button></div><p class="hint" id="i-hint"></p>
+<details class="key-help"><summary>Keyboard &amp; touch controls</summary><p>Hold with a finger or mouse, or focus the button and hold Space. Release to read the plan. Use this plan keeps the angle on screen.</p></details></div>
+<div class="stage i-stage"><canvas class="ink" aria-hidden="true"></canvas><div class="phone" id="i-plate"><div class="glass"><div class="phonehead"><span>Writing on a phone</span><button class="reset" id="i-reset" aria-label="Reset I" title="Reset">↺</button></div>
+<div class="plan"><div class="data-line"><span id="i-label">Draft direction</span><span id="i-index"></span></div><h2 id="i-title"></h2><p id="i-detail"></p></div>
+<div class="readout"><div class="data-line sequence"><span>Plan sequence</span><span id="i-pin"></span></div><div class="timeline" id="i-track" aria-hidden="true"><i></i><i></i><i></i><span id="i-marker"></span><b></b></div>
+<div class="i-controls"><button id="i-run" class="hold-button">Hold to explore</button><button class="use-plan" id="i-use" disabled>Use this plan</button></div></div><p class="status" role="status" id="i-status"></p></div></div></div></section>
+</main>
+<footer><span>IFT6077 <span class="slash">/</span> Researcher role</span><span class="credits">Text samples · Luna <button class="live" id="fresh" hidden>Regenerate</button><span role="status" id="feedback"></span></span><a href="https://arxiv.org/abs/2502.07629" target="_blank" rel="noopener">TouchLLM paper ↗</a></footer>
+<script>"use strict";let sample={"model": "gpt-6-luna", "b": {"friday": ["I can meet Friday after 2 PM or Saturday morning.", "I can meet Friday after 2 PM.", "Friday after 2 PM works."], "saturday": ["I can meet Friday after 2 PM or Saturday morning.", "Saturday morning works for me.", "Saturday morning works."]}, "i": ["A length-setting gesture specifies the change, so the writer types less.", "The writer edits in place, avoiding app switches.", "Proposed changes appear before acceptance, making review easier."]};
+
+"use strict";
+const el=id=>document.getElementById(id);
+const coarse=matchMedia("(pointer:coarse)");
+function note(id,txt) { if(el(id).textContent!==txt) el(id).textContent=txt }
+function pressed(id,yes) { el(id).setAttribute("aria-pressed",String(yes)) }
+function clamp(value,low,high) { return Math.max(low,Math.min(high,value)) }
+const original="I can meet on Friday after 2 PM. Saturday morning also works.";
+const reduceMotion=matchMedia("(prefers-reduced-motion:reduce)");
+function writeWords(out,str){
+ for(const token of str.match(/\s+|\S+/g)||[]){
+  if(!token.trim()){out.append(token);continue}
+  const word=document.createElement("span");word.textContent=token;out.append(word);
+ }
+}
+function shiftWords(out,previous){
+ const kept=out.querySelector("mark").getBoundingClientRect();
+ if(!kept.width)return;
+ for(const word of out.children){
+  const at=word.getBoundingClientRect(),ix=previous.findIndex(item=>item.text===word.textContent);
+  const old=ix<0?null:previous.splice(ix,1)[0].rect;
+  word.animate([{transform:old?"translate("+Math.round(old.x-at.x)+"px,"+Math.round(old.y-at.y)+"px)":"translateX(5px)",opacity:old?1:.15},{transform:"none",opacity:1}],{duration:235,easing:"cubic-bezier(.19,.8,.32,1)"});
+ }
+ for(const {text,rect} of previous){
+  const ghost=document.createElement("span");ghost.textContent=text;ghost.className="receding-word";ghost.setAttribute("aria-hidden","true");
+  Object.assign(ghost.style,{left:rect.x+"px",top:rect.y+"px",font:getComputedStyle(out).font});
+  document.body.append(ghost);
+  const endX=(kept.x-rect.x)*.45;
+  const animation=ghost.animate([{opacity:.46,transform:"none"},{opacity:0,transform:"translateX("+endX+"px) scaleX(.35)"}],{duration:200,fill:"forwards"});
+  animation.onfinish=()=>ghost.remove();animation.oncancel=()=>ghost.remove();
+ }
+}
+function traceAnchor(){
+ const phone=el("b-plate"),svg=el("b-tether"),mark=el("b-copy").querySelector("mark"),anchor=phone.querySelector(".anchor.bound");
+ const visible=Boolean(mark&&anchor&&phone.dataset.chosen==="true"&&phone.offsetWidth);
+ svg.style.visibility=visible?"visible":"hidden";if(!visible)return;
+ const r=svg.getBoundingClientRect(),a=anchor.getBoundingClientRect(),t=el("b-copy").getBoundingClientRect();
+ const startX=Math.max(12,a.left-r.left-3),y=a.top-r.top+a.height*.66,endX=t.left-r.left-4,endY=t.top-r.top+13;
+ svg.firstElementChild.setAttribute("d","M"+startX+" "+y+" H12 Q8 "+y+" 8 "+(y+4)+" V"+(endY-4)+" Q8 "+endY+" 12 "+endY+" H"+endX);
+}
+function drawWords(line){
+ const bars=el("b-bars");
+ if(bars.dataset.text===line)return;
+ bars.dataset.text=line;
+ const tokens=line.split(/\s+/);
+ for(let n=0;n<Math.max(tokens.length,bars.children.length);n++){
+  const bar=bars.children[n]||bars.appendChild(document.createElement("i"));
+  bar.classList.toggle("off",n>=tokens.length);
+  if(n<tokens.length)bar.style.setProperty("--w",Math.max(4,tokens[n].length*2.8)+"px");
+ }
+}
+// A ridge is drawn in screen coordinates so the print stays sharp on a projector or tablet.
+function printRidges(p,x,y,a,b,angle,tone,mirror=1){
+ p.save();p.translate(x,y);p.rotate(angle);p.scale(mirror,1);p.strokeStyle=tone;p.lineWidth=1.25;
+ for(let k=2;k<36;k++){
+  const r=k/35,offset=(1-r)*b*.26;
+  const gap=k%8===0?.23:.032,rotation=.13*Math.sin(k*.57)+.18;
+  p.beginPath();
+  for(let j=0;j<=126;j++){
+   const t=rotation+gap+j*(Math.PI*2-gap*2)/126;
+   const wav=1+.075*Math.cos(3*t+.4)+.043*Math.sin(2*t+.1)-.17*Math.exp(-((t-4.54)**2)/.13)*(1-.55*r);
+   const xx=a*r*wav*Math.cos(t)+a*.16*(1-r)*Math.sin(t);
+   const yy=b*r*(1+.035*Math.sin(3*t))*Math.sin(t)+offset;
+   if(j===0)p.moveTo(xx,yy);else p.lineTo(xx,yy);
+  }
+  p.stroke();
+ }
+ p.restore();
+}
+function paintPlate(canvas){
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const dpr=Math.min(devicePixelRatio||1,2),w=rect.width,h=rect.height;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ }
+ const p=canvas.getContext("2d");if(!p)return;
+ p.setTransform(dpr,0,0,dpr,0,0);p.clearRect(0,0,w,h);
+ const mode=canvas.parentElement.classList[1][0],unit=Math.min(w,h);
+ if(mode==="b"){
+  const shift=Number(el("panel-b").style.getPropertyValue("--level")||0)*.057*w;
+  printRidges(p,w*.16,h*.12,unit*.23,unit*.315,-.75,"rgba(203,216,255,.72)");
+  printRidges(p,w*.92-shift,h*.81,unit*.265,unit*.38,.66,"rgba(21,32,110,.64)",-1);
+ }else if(mode==="h"){
+  const level=Number(el("h-plate").dataset.level||0);
+  p.strokeStyle="rgba(222,247,204,.47)";p.lineWidth=1.2;
+  for(let n=0;n<27;n++){
+   const z=n*unit*.011;p.beginPath();p.moveTo(-15,h*.2+z);
+   p.bezierCurveTo(w*.25+z,h*.2+z,w*.27-z,h*(.85-.065*level)-z,w*.65,h*(.85-.065*level)-z);
+   p.lineTo(w+15,h*(.85-.065*level)-z);p.stroke();
+  }
+  printRidges(p,w*.97,h*.17,unit*.16,unit*.24,.8,"rgba(12,68,48,.48)");
+ }else{
+  const idx=Number(el("i-track").style.getPropertyValue("--index")||0);
+  p.lineWidth=1.3;p.strokeStyle="rgba(255,229,194,.64)";
+  for(let n=0;n<33;n++){
+   const r=unit*(.12+n*.012);
+   p.beginPath();p.ellipse(w*.09,h*.84,r*1.12,r,-.55,Math.PI*.68,Math.PI*2.47);p.stroke();
+  }
+  printRidges(p,w*(.87+.022*idx),h*.12,unit*.23,unit*.32,-.48,"rgba(113,44,27,.50)",-1);
+ }
+}
+const plates=[...document.querySelectorAll(".ink")];
+let frame=0;
+function redraw(){if(frame)return;frame=requestAnimationFrame(()=>{frame=0;plates.forEach(paintPlate);traceAnchor()})}
+if(window.ResizeObserver){const ro=new ResizeObserver(redraw);plates.forEach(c=>ro.observe(c.parentElement))}
+window.addEventListener("resize",redraw);window.addEventListener("hashchange",redraw);
+for(const id of ["panel-b","h-plate","i-track"]){
+ new MutationObserver(redraw).observe(el(id),{attributes:true,attributeFilter:["style","data-level","hidden"]});
+}
+const contactDots=new Map();
+function clearDot(id){const dot=contactDots.get(id);if(dot){dot.remove();contactDots.delete(id)}}
+document.addEventListener("pointerdown",e=>{
+ if(e.button!==0||!e.target.closest("#b-pad,#h-seed,#i-run,#paper-pad"))return;
+ clearDot(e.pointerId);const dot=document.createElement("span");
+ dot.setAttribute("aria-hidden","true");dot.className="contact";dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px";
+ document.body.appendChild(dot);contactDots.set(e.pointerId,dot);
+});
+document.addEventListener("pointermove",e=>{const dot=contactDots.get(e.pointerId);if(dot){dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px"}});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])document.addEventListener(event,e=>clearDot(e.pointerId));
+window.addEventListener("blur",()=>{for(const id of contactDots.keys())clearDot(id)});
+function validSample(s){
+ return s?.model==="gpt-6-luna"&&[["friday","Friday after 2 PM"],["saturday","Saturday morning"]].every(([k,phrase])=>
+  Array.isArray(s.b?.[k])&&s.b[k].length===3&&s.b[k].every(t=>typeof t==="string"&&t.toLowerCase().includes(phrase.toLowerCase())))&&Array.isArray(s.i)&&s.i.length===3&&s.i.every(t=>typeof t==="string"&&t.length>0);
+}
+if(location.origin==="http://127.0.0.1:6077"){
+ const fresh=el("fresh");fresh.hidden=false;fresh.disabled=true;
+ fetch("/api/sample").then(r=>r.ok?r.json():null).then(s=>{if(validSample(s)){sample=s;bPaint();iPaint()}}).catch(()=>{}).finally(()=>{fresh.disabled=false});
+ fresh.onclick=async()=>{
+  fresh.disabled=true;note("feedback","Generating…");
+  try{
+   const response=await fetch("/api/sample",{method:"POST"});
+   if(!response.ok)throw Error();
+   const next=await response.json();if(!validSample(next))throw Error();
+   sample=next;bPaint();iPaint();note("feedback","New sample ready.");
+  }catch{note("feedback","Couldn’t reach Luna. Current sample kept.");}
+  finally{fresh.disabled=false}
+ };
+}
+redraw();
+
+const b={mode:"hold",anchor:"",level:0,holding:false,key:false,contacts:new Map(),first:null,startSpan:null,startX:0,startLevel:0};
+const anchors=[...document.querySelectorAll("[data-anchor]")];
+const pad=el("b-pad");
+function bPaint() {
+ const lock=b.mode==="lock";
+ pressed("b-hold",!lock); pressed("b-lock",lock);
+
+ const hint=lock ? "Tap either underlined time, then move the slider." : (coarse.matches?"Keep one finger on a time. Bring a second finger toward it.":"Press an underlined time and drag left. Let go to read.");
+ note("b-hint",hint);
+ note("b-help",lock?"Touch a time, then pinch two fingers together on the original. With a keyboard, activate a time with Enter, tab to Shorten, and press the right arrow.":"Keep your first finger on a time and move a second finger inward. On a keyboard, focus the time, hold Space and press the left arrow to shorten or the right arrow to lengthen. Release Space to review.");
+ el("b-slider-wrap").hidden=!lock; el("b-slider").disabled=!b.anchor; el("b-slider").value=b.level;
+ const levels=["Original","Light edit","Shorter","Shortest"];
+ note("b-level",levels[b.level]); el("b-slider").setAttribute("aria-valuetext",levels[b.level]);
+ for(const a of anchors) { const selected=a.dataset.anchor===b.anchor; a.classList.toggle("bound",selected); a.setAttribute("aria-pressed",String(selected)) }
+ const phase=lock?"Locked":b.holding?"Holding":"Last held";
+ note("b-status",b.anchor?phase+" · "+b.anchor+" · "+levels[b.level]:"Choose a time in the original message.");
+
+ const key=b.anchor==="Saturday morning"?"saturday":"friday";
+ const candidate=b.level?sample.b[key][b.level-1]:original;
+ const out=el("b-copy");
+ const count=candidate.split(/\s+/).length;
+ note("b-count",count+" words");
+ note("b-output-label",b.anchor?"Rewrite":"Original length");
+ el("panel-b").style.setProperty("--level",b.level);
+ el("b-pad").dataset.held=String(b.holding);
+ el("b-plate").dataset.chosen=String(Boolean(b.anchor));
+ drawWords(candidate);
+ if(out.dataset.phrase===b.anchor && out.dataset.line===candidate)return;
+ const animate=out.dataset.phrase===b.anchor&&out.dataset.line&&b.anchor&&!reduceMotion.matches&&out.animate;
+ const previous=animate?[...out.children].map(n=>({text:n.textContent,rect:n.getBoundingClientRect()})):[];
+ out.dataset.phrase=b.anchor; out.dataset.line=candidate;
+ out.replaceChildren();
+ const ix=b.anchor?candidate.toLowerCase().indexOf(b.anchor.toLowerCase()):-1;
+ if(ix<0)out.textContent=candidate;
+ else {
+   const mark=document.createElement("mark"); mark.textContent=candidate.slice(ix,ix+b.anchor.length);
+   writeWords(out,candidate.slice(0,ix));out.append(mark);writeWords(out,candidate.slice(ix+b.anchor.length));
+   if(previous.length) shiftWords(out,previous);
+ }
+ redraw();
+
+}
+function bStop() {
+ b.contacts.clear(); b.holding=false; b.key=false; b.first=null; b.startSpan=null;
+}
+function bReset(mode=b.mode) {
+ bStop(); b.mode=mode; b.level=0; b.anchor=""; bPaint(); paperReset();
+}
+function bChoose(phrase) {
+ if(phrase!==b.anchor) b.level=0;
+ b.anchor=phrase;
+}
+function bLevel(n) { if(b.anchor) { b.level=clamp(Math.round(n),0,3); bPaint() } }
+function bDistance() {
+ const [one,two]=b.contacts.values(); return Math.hypot(one.x-two.x,one.y-two.y);
+}
+pad.addEventListener("pointerdown",e=>{
+ if(e.button!==0||b.key||b.contacts.size>=2) return;
+ const button=e.target.closest("[data-anchor]");
+ if(!b.contacts.size) {
+  if(b.mode==="hold"&&!button) return;
+  if(button) bChoose(button.dataset.anchor);
+  if(!b.anchor) return;
+  b.first=e.pointerId; b.startX=e.clientX; b.startLevel=b.level;
+  b.holding=b.mode==="hold"; bPaint();
+ } else if(e.pointerType!=="touch") return;
+ b.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY}); pad.setPointerCapture(e.pointerId);
+ if(b.contacts.size===2) { b.startSpan=bDistance(); b.startLevel=b.level }
+});
+pad.addEventListener("pointermove",e=>{
+ if(!b.contacts.has(e.pointerId)) return;
+ b.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(b.contacts.size===2&&b.startSpan!==null) bLevel(b.startLevel+(b.startSpan-bDistance())/24);
+ else if(b.mode==="hold"&&e.pointerType!=="touch") bLevel(b.startLevel+(b.startX-e.clientX)/27);
+});
+function bEnd(e) {
+ if(!b.contacts.has(e.pointerId)) return;
+ if(e.type==="lostpointercapture"&&e.target!==pad) return;
+ if(e.type==="pointercancel") b.level=b.startLevel;
+ if(b.mode==="hold"&&e.pointerId===b.first) bStop();
+ else { b.contacts.delete(e.pointerId); b.startSpan=null; if(!b.contacts.size) bStop() }
+ bPaint();
+}
+for(const ev of ["pointerup","pointercancel","lostpointercapture"]) pad.addEventListener(ev,bEnd);
+for(const button of anchors) {
+ button.addEventListener("click",()=>{ if(b.mode==="lock") { bChoose(button.dataset.anchor); bPaint() } });
+ button.addEventListener("keydown",e=>{
+  if(b.mode!=="hold") return;
+  if(e.code==="Space") {
+   e.preventDefault(); if(e.repeat) return; bChoose(button.dataset.anchor); b.holding=true; b.key=true; bPaint();
+  } else if(b.key&&(e.key==="ArrowLeft"||e.key==="ArrowRight")) {
+   e.preventDefault(); bLevel(b.level+(e.key==="ArrowLeft"?1:-1));
+  }
+ });
+ button.addEventListener("keyup",e=>{ if(e.code==="Space"&&b.key) { e.preventDefault(); bStop(); bPaint() } });
+ button.addEventListener("blur",()=>{ if(b.key) { bStop(); bPaint() } });
+}
+el("b-hold").onclick=()=>{ if(b.mode!=="hold") bReset("hold") };
+el("b-lock").onclick=()=>{ if(b.mode!=="lock") bReset("lock") };
+el("b-slider").oninput=e=>bLevel(Number(e.target.value));
+el("b-reset").onclick=()=>bReset();
+const paper={tokens:original.split(" "),count:0,contacts:new Map(),startGap:0,startCount:0};
+const paperPad=el("paper-pad");
+function paperPaint() {
+ const kept=paper.tokens.length-paper.count;
+ const tail=document.createElement("span"); tail.className="removed"; tail.textContent=paper.tokens.slice(kept).join(" ");
+ paperPad.replaceChildren(paper.tokens.slice(0,kept).join(" "),kept&&paper.count?" ":"",tail);
+ if(!paper.tokens.length) paperPad.textContent="(Empty passage)";
+ el("paper-range").max=paper.tokens.length; el("paper-range").value=paper.count;
+ el("paper-range").disabled=!paper.tokens.length;
+ note("paper-count",String(paper.count)); el("paper-apply").disabled=!paper.count||paper.contacts.size>1;
+ el("paper-restore").disabled=paper.tokens.length===original.split(" ").length&&!paper.count;
+ note("paper-status",paper.count?paper.count+(paper.count===1?" word marked.":" words marked."):paper.tokens.length===original.split(" ").length?"The original wording is intact.":"Deletion confirmed.");
+}
+function paperReset() {
+ paper.tokens=original.split(" "); paper.count=0; paper.contacts.clear(); el("paper-example").open=false; paperPaint();
+}
+function paperGap() {
+ const [one,two]=paper.contacts.values(); return Math.hypot(one.x-two.x,one.y-two.y);
+}
+el("paper-range").oninput=e=>{ paper.count=Number(e.target.value); paperPaint() };
+el("paper-apply").onclick=()=>{ paper.tokens=paper.tokens.slice(0,paper.tokens.length-paper.count); paper.count=0; paperPaint() };
+el("paper-restore").onclick=()=>{ paper.tokens=original.split(" "); paper.count=0; paperPaint() };
+paperPad.addEventListener("pointerdown",e=>{
+ if(e.pointerType!=="touch"||paper.contacts.size===2) return;
+ paper.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY}); paperPad.setPointerCapture(e.pointerId);
+ if(paper.contacts.size===2) { paper.startGap=paperGap(); paper.startCount=paper.count; paperPaint() }
+});
+paperPad.addEventListener("pointermove",e=>{
+ if(!paper.contacts.has(e.pointerId)) return;
+ paper.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(paper.contacts.size===2) { paper.count=clamp(paper.startCount+Math.round((paper.startGap-paperGap())/14),0,paper.tokens.length); paperPaint() }
+});
+for(const ev of ["pointerup","pointercancel","lostpointercapture"]) paperPad.addEventListener(ev,e=>{
+ if(ev==="lostpointercapture"&&e.target!==paperPad) return;
+ if(!paper.contacts.delete(e.pointerId)) return;
+ if(ev==="pointercancel"&&paper.contacts.size) paper.count=paper.startCount; paperPaint();
+});
+paperPaint();
+const h={mode:"drag",level:0,pointer:null,x:0,start:0,during:false};
+const seed=el("h-seed");
+function hPaint() {
+ const drag=h.mode==="drag";
+ pressed("h-drag",drag); pressed("h-step",!drag);
+ note("h-hint",drag?"Press the first sentence. Drag right to reach a match, then drag back.":"Widen the selection one match at a time. Narrow to undo the last step.");
+ seed.tabIndex=drag?0:-1; el("h-stepper").hidden=drag;
+ const included=[[1],[1,3],[1,2,3]][h.level];
+ [...document.querySelectorAll(".sentences li")].forEach((li,i)=>{
+  const yes=included.includes(i+1); li.classList.toggle("chosen",yes); li.querySelector(".tick").textContent=yes?"✓":"";
+ });
+ el("h-minus").disabled=h.level===0; el("h-plus").disabled=h.level===2;
+ el("h-plate").dataset.level=String(h.level);
+ note("h-count",included.length+" of 3 sentences");
+ note("h-status",(h.during?"Selecting":"Reviewing")+" · "+(included.length===1?"Sentence ":"Sentences ")+included.map(n=>String(n).padStart(2,"0")).join(" + "));
+}
+function hReset(mode=h.mode) { h.mode=mode; h.pointer=null; h.level=0; h.during=false; hPaint() }
+function hLevel(n) { h.level=clamp(Math.round(n),0,2); hPaint() }
+seed.addEventListener("pointerdown",e=>{
+ if(h.mode!=="drag"||e.button!==0||h.pointer!==null) return;
+ h.pointer=e.pointerId; h.x=e.clientX; h.start=h.level; h.during=true; seed.setPointerCapture(e.pointerId); hPaint();
+});
+seed.addEventListener("pointermove",e=>{
+ if(h.pointer===e.pointerId) hLevel(h.start+(e.clientX-h.x)/38);
+});
+function hEnd(e) {
+ if(h.pointer!==e.pointerId) return;
+ if(e.type==="pointercancel") h.level=h.start;
+ h.during=false; h.pointer=null; hPaint();
+}
+for(const ev of ["pointerup","pointercancel","lostpointercapture"]) seed.addEventListener(ev,hEnd);
+seed.addEventListener("keydown",e=>{
+ if(h.mode!=="drag"||!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+ e.preventDefault(); h.during=true; hLevel(h.level+(e.key==="ArrowRight"?1:-1));
+});
+function hKeyEnd() { if(h.during&&h.pointer===null) { h.during=false; hPaint() } }
+seed.addEventListener("keyup",hKeyEnd); seed.addEventListener("blur",hKeyEnd);
+el("h-drag").onclick=()=>hReset("drag"); el("h-step").onclick=()=>hReset("step");
+el("h-minus").onclick=()=>hLevel(h.level-1); el("h-plus").onclick=()=>hLevel(h.level+1);
+el("h-reset").onclick=()=>hReset();
+const plans=[
+ ["Less typing","Describe how a gesture replaces a typed instruction."],
+ ["Fewer app switches","Describe how the writer can stay in the document."],
+ ["Easier review","Describe what the writer can inspect before accepting."]
+];
+const i={mode:"keep",stage:"idle",index:0,timer:null,contact:null};
+function iClear() { clearInterval(i.timer); i.timer=null }
+function iPaint() {
+ const frozen=i.mode==="freeze";
+ pressed("i-keep",!frozen); pressed("i-freeze",frozen);
+ note("i-hint",frozen?"Hold to cycle through three plans. Lift to freeze one and read it.":"Hold to cycle through three plans. Lift and watch what happens while you read.");
+ const idle=i.stage==="idle",used=i.stage==="used";
+ el("i-plate").dataset.stage=i.stage;
+ el("i-track").style.setProperty("--index",i.index);
+ el("i-run").setAttribute("aria-pressed",String(i.stage==="held"));
+ note("i-label",used?"Selected plan":"Draft direction");
+ note("i-index",String(i.index+1)+" / 3");
+ note("i-title",plans[i.index][0]);
+ note("i-detail",sample.i[i.index]);
+ note("i-run",i.stage==="paused"?"Hold to resume":used?"Explore again":"Hold to explore");
+ el("i-use").disabled=idle||used||i.stage==="held";
+ note("i-status",({idle:"Waiting for your touch.",held:"Exploring · lift to read.",moving:"Lifted · the plan is still changing.",paused:"Lifted · the plan is paused.",used:"This angle has been selected."})[i.stage]);
+}
+function iReset(mode=i.mode) { iClear(); i.mode=mode; i.stage="idle"; i.index=0; i.contact=null; iPaint() }
+function iHold(id) {
+ if(i.contact!==null) return;
+ if(i.stage==="idle"||i.stage==="used") i.index=0;
+ i.contact=id; i.stage="held";
+ if(i.timer===null) i.timer=setInterval(()=>{i.index=(i.index+1)%plans.length; iPaint()},1250);
+ iPaint();
+}
+function iLift(id) {
+ if(i.contact!==id) return;
+ el("i-marker").style.setProperty("--release",i.index); note("i-pin","Lifted on "+(i.index+1)); i.contact=null; i.stage=i.mode==="keep"?"moving":"paused";
+ if(i.stage==="paused") iClear(); iPaint();
+}
+const run=el("i-run");
+run.addEventListener("pointerdown",e=>{ if(e.button===0&&i.contact===null) { run.setPointerCapture(e.pointerId); iHold(e.pointerId) } });
+for(const ev of ["pointerup","pointercancel","lostpointercapture"]) run.addEventListener(ev,e=>iLift(e.pointerId));
+run.addEventListener("keydown",e=>{ if(e.code==="Space"||e.key==="Enter") { e.preventDefault(); if(!e.repeat)iHold("key") } });
+run.addEventListener("keyup",e=>{ if(e.code==="Space"||e.key==="Enter") { e.preventDefault(); iLift("key") } });
+run.addEventListener("blur",()=>{if(i.contact==="key")iLift("key")});
+el("i-keep").onclick=()=>iReset("keep"); el("i-freeze").onclick=()=>iReset("freeze");
+el("i-use").onclick=()=>{ if(i.stage==="paused"||i.stage==="moving") { iClear(); i.stage="used"; iPaint() } };
+el("i-reset").onclick=()=>iReset();
+function show() {
+ const tab=["b","h","i"].includes(location.hash.slice(1))?location.hash.slice(1):"b";
+ bStop(); h.during=false; h.pointer=null; if(tab!=="i"&&i.stage!=="idle")iReset(); document.body.dataset.study=tab;
+ for(const name of ["b","h","i"]) {
+  el("panel-"+name).hidden=tab!==name;
+  if(name===tab) el("nav-"+name).setAttribute("aria-current","page"); else el("nav-"+name).removeAttribute("aria-current");
+ }
+ bPaint(); hPaint(); iPaint();
+}
+coarse.addEventListener("change",bPaint); window.addEventListener("hashchange",show); show();
+
+</script></body></html>

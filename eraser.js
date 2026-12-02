@@ -18,13 +18,19 @@
   // The two AI conditions share a frozen set of candidates for an offline comparison.
   const units = {
     price: { name: 'Free shipping', parts: [
-      { id: 'offer', hit: 'free delivery', remove: 'free' },
+      { id: 'offer', hit: 'free' },
       { id: 'shipping', hit: 'Shipping is included in the price.' },
       { id: 'returns', hit: 'The same offer applies to returns.', uncertain: true }
     ] },
     region: { name: 'Delivery region', parts: [{ id: 'offer', hit: 'across Canada' }] },
     tracking: { name: 'Shipment tracking', parts: [
       { id: 'tracking', hit: 'Customers can track their shipments online.' }
+    ] },
+    service: { name: 'Delivery service', parts: [
+      { id: 'offer', hit: 'delivery', wholeLine: true },
+      { id: 'shipping', hit: 'Shipping is included in the price.', relatedOnly: true },
+      { id: 'tracking', hit: 'Customers can track their shipments online.', relatedOnly: true, uncertain: true },
+      { id: 'returns', hit: 'The same offer applies to returns.', relatedOnly: true, uncertain: true }
     ] },
     action: { name: 'Work activity', parts: [{ id: 'work', hit: 'worked', replace: 'was' }] },
     location: { name: 'Location', parts: [{ id: 'work', hit: 'in Montreal' }] },
@@ -62,6 +68,9 @@
           <div class="eh-lines"></div>
           <span class="eh-trail" hidden></span><span class="eh-finger" hidden></span>
         </div>
+        <div class="eh-intents" hidden role="group" aria-label="Removal target">
+          <span class="eh-intent-question"></span><div class="eh-intent-options"></div>
+        </div>
         <div class="eh-instruction" aria-live="polite"></div>
       </div>
       <div class="eh-review">
@@ -83,7 +92,7 @@
     const apply = $('[data-eh-apply]');
     const undo = $('[data-eh-undo]');
     let mode = 'eraser', documentId = 'product', ambiguous = false;
-    let lines, history, selection, manual, receipt, gesture = null;
+    let lines, history, selection, manual, receipt, touched, gesture = null;
     let lastPointerUp = -Infinity;
 
     function activeUnits() {
@@ -104,8 +113,8 @@
           }
           const start = text.indexOf(hit);
           if (start < 0) continue;
-          const remove = part.remove || hit;
-          const editStart = text.indexOf(remove, start);
+          const remove = part.wholeLine ? text : hit;
+          const editStart = part.wholeLine ? 0 : start;
           result.push({ ...part, hit, unit, replace, blocked, start, end: start + hit.length,
             editStart, editEnd: editStart + remove.length });
         }
@@ -115,6 +124,7 @@
 
     function clearSelection() {
       selection = null;
+      touched = null;
       manual = new Map();
     }
 
@@ -127,14 +137,38 @@
       render();
     }
 
-    function pickUnit(unit, id) {
-      const parts = activeUnits().filter(part => part.unit === unit);
+    function targetLabel(unit) {
+      return unit === 'literal' ? 'Just the word “' + touched.hit + '”' : units[unit].name;
+    }
+
+    function pickUnit(unit) {
+      const id = touched.id;
+      const parts = unit === 'literal'
+        ? [{ ...touched, unit, editStart: touched.start, editEnd: touched.end, replace: '', blocked: '' }]
+        : activeUnits().filter(part => part.unit === unit);
       const local = parts.find(part => part.id === id);
       if (!local) return;
       const ordered = [local, ...parts.filter(part => part !== local)
         .sort((a, b) => Number(!!a.uncertain) - Number(!!b.uncertain))];
       selection = { unit, parts: ordered, shown: 1, chosen: new Set(local.blocked ? [] : [local.id]) };
       receipt = '';
+    }
+
+    function targetChoices() {
+      if (!touched) return [];
+      if (touched.id !== 'offer' || !['price', 'service'].includes(touched.unit)) return [touched.unit];
+      const other = touched.unit === 'price' ? 'service' : 'price';
+      const choices = [touched.unit];
+      if (activeUnits().some(part => part.id === touched.id && part.unit === other)) choices.push(other);
+      choices.push('literal');
+      return choices;
+    }
+
+    function touchTarget(unit, id) {
+      touched = activeUnits().find(part => part.unit === unit && part.id === id);
+      selection = null;
+      receipt = '';
+      if (touched && mode === 'eraser') pickUnit(unit);
     }
 
     function more(all = false) {
@@ -181,7 +215,7 @@
         const start = points[i], end = points[i + 1];
         const value = escape(text.slice(start, end));
         const word = words.find(item => item.start === start);
-        const target = targets.find(item => item.start <= start && item.end >= end);
+        const target = targets.find(item => !item.relatedOnly && item.start <= start && item.end >= end);
         const withinEdit = shown && start >= shown.editStart && end <= shown.editEnd;
         const local = shown && shown === selection.parts[0];
         const chosen = shown && selection.chosen.has(id);
@@ -195,22 +229,25 @@
           key = target.unit + target.id;
           action = 'data-unit="' + target.unit + '" data-line="' + id + '"';
           label = 'Preview ' + units[target.unit].name;
-          if (withinEdit && !local) {
+          classes += ' eh-touch';
+          if (!selection && ((['price', 'service'].includes(target.unit) && target.id === 'offer') || target.unit === 'location'))
+            classes += ' eh-seed';
+        }
+        if (withinEdit) {
+          classes += chosen ? ' eh-delete' : ' eh-keep';
+          if (shown.uncertain) classes += ' eh-maybe';
+          if (!local) {
             action += ' data-toggle-id="' + id + '"';
             label = (chosen ? 'Keep ' : 'Remove ') + text;
+            key = 'review-' + id;
           }
-          classes += ' eh-touch';
-          if (!selection && ((target.unit === 'price' && target.id === 'offer') || target.unit === 'location'))
-            classes += ' eh-seed';
-          if (withinEdit) classes += chosen ? ' eh-delete' : ' eh-keep';
-          if (withinEdit && shown.uncertain) classes += ' eh-maybe';
         }
         if (action) {
           const tab = focusables.has(key) ? '-1' : '0';
           focusables.add(key);
           body += '<span class="' + classes + '" role="button" tabindex="' + tab + '" aria-label="' +
             escape(label) + '" ' + action + '>' + value + '</span>';
-        } else body += value;
+        } else body += withinEdit ? '<span class="' + classes + '">' + value + '</span>' : value;
         if (withinEdit && chosen && shown.replace && end === shown.editEnd)
           body += ' <ins class="eh-insert">' + escape(shown.replace) + '</ins>';
       }
@@ -220,6 +257,7 @@
 
     function render() {
       const focused = root.contains(document.activeElement) ? document.activeElement : null;
+      const focusedIntent = focused?.dataset.intent;
       const focusIdentity = focused && content.contains(focused) ? {
         unit: focused.dataset.unit, id: focused.dataset.line, toggle: focused.dataset.toggleId,
         word: focused.dataset.ehWord
@@ -231,6 +269,17 @@
       $('.eh-title').textContent = documentId === 'product' ? 'Shipping policy' : 'Profile excerpt';
       $('.eh-variant').hidden = documentId !== 'product';
       const available = activeUnits();
+      const choices = targetChoices();
+      const showChoices = !!touched && (mode === 'menu' || choices.length > 1);
+      $('.eh-intents').hidden = !showChoices;
+      if (showChoices) {
+        $('.eh-intent-question').textContent = mode === 'menu' ? 'What should the menu remove?' : 'Removal target';
+        $('.eh-intent-options').innerHTML = choices.map(unit =>
+          '<button type="button" data-intent="' + unit + '" aria-pressed="' +
+          (selection?.unit === unit) + '">' + escape(targetLabel(unit)) + '</button>'
+        ).join('');
+        if (focusedIntent) $('.eh-intent-options [data-intent="' + focusedIntent + '"]')?.focus({preventScroll:true});
+      }
       content.innerHTML = [...lines].filter(([, text]) => text).map(([id, text]) =>
         renderLine(id, text, mode === 'manual' ? [] : available.filter(part => part.id === id))
       ).join('') || '<p class="eh-empty">The document is empty.</p>';
@@ -250,7 +299,7 @@
       apply.textContent = mode === 'manual' ? 'Delete ' + count + (count === 1 ? ' word' : ' words') : 'Apply edit';
       undo.hidden = !history.length;
       const stage = $('.eh-stage'), summary = $('.eh-summary'), instruction = $('.eh-instruction');
-      const seed = documentId === 'product' ? 'free delivery' : 'in Montreal';
+      const seed = documentId === 'product' ? 'free' : 'in Montreal';
       const seedAvailable = available.some(p => p.hit === seed);
       const availableText = [...lines.values()].some(Boolean);
       if (mode === 'manual') {
@@ -259,10 +308,12 @@
         summary.textContent = count ? count + (count === 1 ? ' word marked.' : ' words marked.') : '';
       } else if (selection) {
         const related = selection.shown - 1;
-        stage.textContent = units[selection.unit].name;
+        stage.textContent = targetLabel(selection.unit);
         summary.textContent = related ? 'Local edit + ' + related + (related === 1 ? ' related claim.' : ' related claims.') :
           'Local edit preview.';
-        if (selection.parts[0].blocked) {
+        if (selection.unit === 'literal') {
+          instruction.textContent = 'Only the marked word will be deleted. The rest of the wording stays as written.';
+        } else if (selection.parts[0].blocked) {
           summary.textContent = 'Choose another target.';
           instruction.textContent = selection.parts[0].blocked;
         } else if (canExpand) instruction.textContent = mode === 'menu' ? 'Choose “Find related claims” to see the rest of the document.' :
@@ -270,9 +321,15 @@
         else if (related) instruction.textContent = 'Tap a marked claim to keep or remove it. Apply when the preview looks right.';
         else instruction.textContent = 'Check the marked words. Touch another phrase to change the target, or apply this edit.';
       } else {
-        instruction.textContent = mode === 'menu' ? 'Tap a phrase to choose what the AI menu should remove.' :
-          seedAvailable ? 'Rub “' + seed + '” back and forth, or tap it to preview.' :
-          'Rub or tap another phrase to preview an edit.';
+        if (mode === 'menu') {
+          instruction.textContent = touched ? 'Choose a target above to preview the edit.' :
+            'Tap a word, then choose a removal target from the menu. Use “Find related claims” to widen the edit.';
+        } else if (documentId === 'product' && seedAvailable && available.some(part => part.unit === 'service' && part.id === 'offer')) {
+          instruction.textContent = 'Start on “free” for the price promise or “delivery” for the service. Rub back and forth to widen the edit.';
+        } else {
+          instruction.textContent = seedAvailable ? 'Rub “' + seed + '” back and forth, or tap it to preview.' :
+            'Rub or tap another phrase to preview an edit.';
+        }
         stage.textContent = receipt;
         summary.textContent = '';
       }
@@ -295,7 +352,7 @@
         result = result.replace(/\s+([.,!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
         lines.set(id, /^[.,!?\s]*$/.test(result) ? '' : result);
       }
-      receipt = mode === 'manual' ? 'Word deletion applied' : units[selection.unit].name + ' · edit applied';
+      receipt = mode === 'manual' ? 'Word deletion applied' : targetLabel(selection.unit) + ' · edit applied';
       clearSelection();
       render();
       undo.focus({preventScroll:true});
@@ -312,7 +369,7 @@
           const word = wordRanges(lines.get(d.line)).find(w => w.start === start);
           if (word) manual.set(d.ehWord, { id: d.line, ...word });
         }
-      } else if (d.unit && mode !== 'manual') pickUnit(d.unit, d.line);
+      } else if (d.unit && mode !== 'manual') touchTarget(d.unit, d.line);
       receipt = '';
       render();
     }
@@ -354,8 +411,8 @@
       if (g.dir === 0) {
         if (Math.abs(delta) < 13) return;
         g.dir = Math.sign(delta); g.extreme = event.clientX; g.moved = true;
-        if (selection?.unit === g.unit && selection.parts[0].id === g.line) more();
-        else { pickUnit(g.unit, g.line); render(); }
+        if (selection && touched.unit === g.unit && touched.id === g.line) more();
+        else { touchTarget(g.unit, g.line); render(); }
       } else if (delta * g.dir > 0) g.extreme = event.clientX;
       else if (Math.abs(delta) >= 16) {
         g.dir *= -1; g.extreme = event.clientX; more();
@@ -389,6 +446,12 @@
     $('[data-eh-example]').addEventListener('change', event => { documentId = event.target.value; reset(); });
     $('[data-eh-variant]').addEventListener('change', event => { ambiguous = event.target.checked; reset(); });
     $('[data-eh-reset]').addEventListener('click', reset);
+    $('.eh-intent-options').addEventListener('click', event => {
+      const button = event.target.closest('button[data-intent]');
+      if (!button || !touched) return;
+      pickUnit(button.dataset.intent);
+      render();
+    });
     next.addEventListener('click', () => {
       more(mode === 'menu');
       if (next.hidden) apply.focus({preventScroll:true});

@@ -90,6 +90,19 @@
   margin-top: clamp(21px, 3vw, 36px); padding-top: 15px; border-top: 1px solid var(--eh-line);
   color: var(--eh-blue); font-size: 14px; line-height: 1.45;
 }
+.eraser .eh-intents {
+  margin-top: 18px; display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap;
+}
+.eraser .eh-intent-question { color: var(--eh-muted); font-size: 13px; font-weight: 620; }
+.eraser .eh-intent-options { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.eraser .eh-intent-options button {
+  background: transparent; border: 1px solid var(--eh-line); border-radius: 6px;
+  min-height: 39px; padding: 6px 12px; font-size: 14px; line-height: 1.25;
+}
+.eraser .eh-intent-options button[aria-pressed="true"] {
+  background: var(--eh-wash); border-color: var(--eh-blue); color: var(--eh-blue);
+}
+.eraser .eh-intents:not([hidden]) + .eh-instruction { margin-top: 14px; }
 .eraser .eh-review {
   padding: 15px 0 10px; align-items: center; flex-wrap: wrap;
 }
